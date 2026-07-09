@@ -1,0 +1,104 @@
+@import '../base/mixin';
+//quick menu
+.go-quick {
+
+    @include flexBox(center, center);
+    flex-direction: column;
+    .quick-ul {
+        position: fixed;
+        bottom: 106px;
+        right: 48px;
+        z-index: 999;
+        @include flexBox(center, center);
+        flex-direction: column-reverse;
+        row-gap: 14px;
+        .quick-li {
+            .btn-quick {
+                @include flexBox(center, center);
+                flex-direction: column;
+                .icon-quick {
+                    background-color: var(--d-bg2);
+                    margin-bottom: 6px;
+                    border-radius: 50%;
+                    box-shadow: 0 3px 50px 0 rgba(0, 0, 0, 0.09);
+                    background-image: url(../img/main_icon/icon_quick04.svg);
+                    background-repeat: no-repeat;
+                    width: 3.875rem;
+                    height: 3.875rem;
+                    background-position: center;
+                    background-size: 2.375rem, 2.375rem;
+                    &:nth-child(2) {
+                        background-image: url(../img/main_icon/icon_quick03.svg);
+                    }
+                    &:nth-child(3) {
+                        background-image: url(../img/main_icon/icon_quick02.svg);
+                    }
+                    &:nth-child(4) {
+                        background-image: url(../img/main_icon/icon_quick01.svg);
+                    }
+                }
+                .txt-quick {
+                    @include pre-4(0.875rem, 1.25rem);
+                }
+            }
+        }
+    }
+}
+.quick-pack {
+    @include flexBox(center, center);
+    flex-direction: column;
+    background-position: center;
+    position: fixed;
+    right: 69px;
+    bottom: 30px;
+    z-index: 999;
+    &.top-quick-pack {
+        z-index: 2002;
+        top: 110px;
+        right: 69px;
+        height: 4.25rem;
+    }
+    .btn-quick-pack {
+        background-repeat: no-repeat;
+        width: 3.875rem;
+        height: 3.875rem;
+        &.btn-quick-toggle {
+            background-image: url(../img/main_icon/icon_quick_close.svg);
+            @include hoverTrans;
+            &.open {
+                background-image: url(../img/main_icon/icon_quick_open.svg);
+            }
+        }
+        &.btn-goUp {
+            background-image: url(../img/main_icon/icon_quick_top.svg);
+        }
+    }
+}
+
+@media screen and (max-width: 1440px) {
+    //quick menu
+    .go-quick {
+        display: none;
+    }
+    .quick-pack {
+        &:not(.top-quick-pack) {
+            display: none;
+        }
+    }
+}
+@media screen and (max-width: 1240px) {
+    .quick-pack {
+        &.top-quick-pack {
+            display:flex;
+            top: unset;
+            bottom:30px;
+            right:16px;
+            .btn-quick-pack {
+                background-size:100%;
+                background-repeat: no-repeat;
+                width:40px;
+                height: 40px;
+            }
+        }
+    }
+}

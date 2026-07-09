@@ -1,0 +1,227 @@
+@import '../base/mixin';
+
+/*select box */
+.d-select-cus {
+    position: relative;
+    // width: 18.75rem;
+    // max-width: fit-content;
+    background-color: var(--d-bg2);
+    &.w-215 {
+        width: 215px;
+    }
+    &.main {
+        position: relative;
+        background-color: var(--d-bg3);
+        border-radius: 6.25rem;
+        padding:0;
+        .d-trigger {
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-color: var(--d-bg3);
+            padding: 12px 45px 14px 14px;
+            // max-width: 18.75rem;
+            border-radius: 6.25rem;
+            border: 1px solid transparent;
+            cursor: pointer;
+            @include hoverTrans();
+            &:hover {
+                border: 1px solid var(--d-primary1);
+            }
+            &::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                right: 15px;
+                width: 14px;
+                height: 14px;
+                background: url("../img/icon/icon-select-arrow-down.svg") center center no-repeat;
+                background-size: contain;
+                transform: translateY(-50%) scaleY(-1) rotate(180deg);
+            }
+        }
+        .d-trigger_txt {
+            overflow: hidden;
+            @include g-5(0.9375rem, 1.5rem);
+            color: var(--d-fc3);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+    &.active {
+        .d-trigger {
+            &::after {
+                transform: translateY(-50%) scaleY(1) rotate(180deg);
+            }
+            border: 1px solid var(--d-primary1);
+        }
+    }
+    &.select {
+        .d-trigger_txt {
+            color: var(--d-primary1);
+        }
+    }
+    .d-trigger {
+        display: flex;
+        align-items: center;
+        position: relative;
+        background-color: var(--d-bg2);
+        padding: 12px 45px 14px 12px;
+        // max-width: 18.75rem;
+        border-radius: 6.25rem;
+        border: 1px solid var(--d-lc6);
+        cursor: pointer;
+        @include hoverTrans();
+        &:hover {
+            border: 1px solid var(--d-primary1);
+        }
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            width: 14px;
+            height: 14px;
+            background: url("../img/icon/icon-select-arrow-down.svg") center center no-repeat;
+            background-size: contain;
+            transform: translateY(-50%) scaleY(-1) rotate(180deg);
+        }
+    }
+    .d-trigger_txt {
+        overflow: hidden;
+        font-family: "Pretendard";
+        font-weight: 300;
+        font-size: 1rem;
+        line-height: 1.5rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .d-option {
+        display: none;
+        position: absolute;
+        top: calc(100% + 4px);
+        min-width: 100%;
+        max-height: 200px;
+        background-color: var(--d-bg2);
+        border-radius: 1.25rem;
+        border-radius: 1rem;
+        border: 1px solid var(--d-lc6);
+        z-index: 999;
+        overflow-y: auto;
+        box-shadow: 0 3px 20px 10px rgba(0, 0, 0, 0.03);
+        /* scrollbar-width: thin; */
+        &::-webkit-scrollbar {
+            width: 10px; /* 세로축 스크롤바 길이 */
+            height: 20px; /* 가로축 스크롤바 길이 */
+            margin: 20px 0;
+        }
+        &::-webkit-scrollbar-track {
+            background-color: transparent; /*스크롤 바 배경 색상*/
+        }
+        &::-webkit-scrollbar-thumb {
+            border-radius: 1.5rem;
+            border-top-left-radius: 1.5rem;
+            border-bottom-left-radius: 1rem;
+            border-top-right-radius: 1.6rem;
+            border-bottom-right-radius: 1.6rem;
+            background-color: var(--d-lc2); /*스크롤 바 색상*/
+        }
+        .option-il {
+            padding: 12px 14px;
+            font-family: "Pretendard";
+            font-weight: 300;
+            font-size: 1rem;
+            line-height: 1.5rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+            &:hover {
+                color: var(--d-primary1);
+            }
+        }
+    }
+    @media screen and (max-width:1024px) {
+        height:40px;
+        padding: 10px 32px 10px 8px;
+        .d-trigger_txt {
+            font-size: 13px;
+            line-height: 18px;
+        }
+        &.w-215 {
+            width: 114px;
+            padding:0;
+            .d-trigger {
+                padding:12px 30px 11px 14px;
+            }
+            .d-trigger_txt {
+                font-size: 11px;
+                line-height: 15px;
+            }
+        }
+    }
+}
+
+/* select-control */
+.custom-select {
+    // width: 21rem;
+    // height: 3.125rem; 
+    .rec-select {
+        &.w-215 {
+            width: 215px;
+        }
+        &.w-125 {
+            width: 125px;
+        }
+        width: 100%;
+        @include border(var(--d-lc5));
+        border-radius: .25rem;
+        padding: 0.625rem 1rem;
+        @include pre-3();
+        color: var(--d-fc4);
+        appearance: none;
+        background-image: url(../img/icon/icon-select-arrow.svg);
+        background-repeat: no-repeat;
+        background-position: 93% center;
+        background-size: 20px 20px;
+        padding-right: 32px;
+        &:focus {
+            outline: none;
+            border: 1px solid var(--d-primary1);
+            // transform: rotate(180deg);
+        }
+        @media screen and (max-width:1024px) {
+            height:40px;
+            padding: 10px 32px 10px 8px;
+            font-size: 13px;
+            line-height: 18px;
+            &.w-215 {
+                width: 114px;
+            }
+        }
+    }
+}
+@media screen and (max-width:1240px) {
+    .d-select-cus{
+        &.main {
+            .d-trigger {
+                padding:10px 32px 10px 16px;
+                .d-trigger_txt {
+                    font-size:13px;line-height:18px;
+                }
+            }
+        }
+        .d-trigger{
+            padding:8px 30px 8px 14px;
+            border-radius:100px;
+            &::after {
+                content: "";
+                right: 12px;
+                width: 12px;
+                height: 12px;
+            }
+        }
+    }
+}

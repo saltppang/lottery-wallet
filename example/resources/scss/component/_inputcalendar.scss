@@ -1,0 +1,321 @@
+@import '../base/mixin';
+
+/* input-control */
+.input-control {
+    .input-inbox-calendar { // 달력인풋...
+        @include flexBox(start, center);
+        .input-default {
+            // width: 182px;
+            width:9.479vw;
+            max-width: 9.479vw;
+            height: 50px;
+            @include border(var(--d-lc5));
+            border-radius: .25rem;
+            padding: 12px 38px 12px 16px;
+            @include pre-3(0.93vw, 1.625rem);
+            background-image: url(../img/icon/icon_date.svg);
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 24px 24px;
+            cursor: pointer;
+            &:focus {
+                outline: none;
+                border: 1px solid var(--d-primary1);
+            }
+        }
+        .input-and { // 하이픈...
+            @include pre-3(1.125rem, 1.675rem);
+            color: var(--d-fc4);
+            padding: 0 0.625vw;
+        }
+        @media screen and (max-width:1440px) {
+            .input-default{
+                width: 12.5vw;
+                max-width: 12.5vw;
+            }
+        }
+    }
+    
+    .input-inbox-txt {
+        @include flexBox(start, center);
+        column-gap: 0.625rem;
+        .input-default {
+            &.w-215 {
+                width: 11.198vw;
+            }
+            &.w-340 {
+                width: 17.708vw;
+            }
+            max-width: 17.708vw;
+            height: 3.125rem; 
+            @include border(var(--d-lc5));
+            border-radius: .25rem;
+            padding: 10px 16px;
+            @include pre-3();
+            // color: var(--d-fc4);
+            &:focus {
+                outline: none;
+                border: 1px solid var(--d-primary1);
+            }
+            &::placeholder {
+                color: var(--d-fc4);
+                @include pre-3(1.125rem, 1.625rem);
+            }
+            &:disabled {
+                @include border(var(--d-lc5));
+                background-color: var(--d-bg3);
+                @include pre-3(1.125rem, 1.625rem);
+                color: var(--d-fc4);
+            }
+        }
+    }
+    .input-jumin {
+        @include flexBox(start, center);
+        column-gap: 0.75rem;
+        .input-default {
+            width: 140px;
+            height: 3.125rem; 
+            @include border(var(--d-lc5));
+            border-radius: .25rem;
+            padding: 12px 16px;
+            @include pre-3(1.125rem, 1.625rem);
+            &:focus {
+                outline: none;
+                border: 1px solid var(--d-primary1);
+            }
+            &::placeholder {
+                color: var(--d-fc4);
+                @include pre-3(1.125rem, 1.625rem);
+            }
+        }
+        .input-and {
+            @include pre-3(1.125rem, 1.675rem);
+            color: var(--d-fc4);
+            // padding: 0 12px;
+        }
+        .btn-jumin-confirm {
+            padding: 0 0.75rem;
+            height: 3.125rem; 
+            color: var(--d-bg2);
+            background-color: var(--d-fc3); 
+            @include pre-4(0.9375rem, 1.5rem);
+            border-radius: 0.25rem;
+        }
+    }
+    .input-default {
+        &.w-215 {
+            width: 12.3vw;
+        }
+        &.w-340 {
+            width: 17.708vw;
+        }
+        &.w-460 {
+            width: 23.958vw;
+            max-width: 23.958vw;
+        }
+        &.input-sqare {
+            width: 4.25rem;
+            height: 4.25rem;
+        }
+        max-width: 17.708vw;
+        height: 3.125rem;
+        @include border(var(--d-lc5));
+        border-radius: .25rem;
+        padding: 10px 16px;
+        @include pre-3();
+        // color: var(--d-fc4);
+        &:focus {
+            outline: none;
+            border: 1px solid var(--d-primary1);
+        }
+        &::placeholder {
+            color: var(--d-fc4);
+            @include pre-3(1.125rem, 1.625rem);
+        }
+        &:disabled {
+            @include border(var(--d-lc5));
+            background-color: var(--d-bg3);
+            @include pre-3(1.125rem, 1.625rem);
+            color: var(--d-fc4);
+        }
+    }
+    .text-default {
+        @include pre-3();
+        width: 100%;
+        border-radius: 0.25rem;
+        @include border(var(--d-lc5));
+        height: 6.25rem;
+        overflow-y: auto;
+        &:focus {
+            outline: none;
+            border: 1px solid var(--d-primary1);
+        }
+        &::placeholder {
+            color: var(--d-fc4);
+            @include pre-3(1.125rem, 1.625rem);
+        }
+        &:disabled {
+            @include border(var(--d-lc5));
+            background-color: var(--d-bg3);
+            @include pre-3(1.125rem, 1.625rem);
+            color: var(--d-fc4);
+        }
+    }
+    .valid {
+        display: none;
+    }
+    &.success {
+        .input-default {
+            @include border(var(--d-dc-b));
+        }
+        .valid {
+            display: block;
+            color: var(--d-dc-b);
+            @include pre-4(0.9375rem, 1.5rem);
+            margin-top: 0.5rem;
+        }
+    }
+    &.fail {
+        .input-default {
+            @include border(var(--d-dc-r));
+        }
+        .valid {
+            display: block;
+            color: var(--d-dc-r);
+            @include pre-4(0.9375rem, 1.5rem);
+            margin-top: 0.5rem;
+        }
+    }
+}
+
+@media screen and (max-width:1440px) {
+    .input-default{
+        width: 12.5vw;
+    }
+}
+@media screen and (max-width:1240px) {
+    .input-control {
+        .input-inbox-calendar { // 달력인풋...
+            @include flexBox(start, center);
+            .input-default {
+                width:139px;
+                max-width:38.611vw;
+                height: 40px;
+                border-radius: 4px;
+                padding: 12px 38px 12px 8px;
+                font-size:13px;line-height:18px;
+                background-position: right 14px center;
+                background-size: 18px 18px;
+            }
+        }
+
+        .input-inbox-txt {
+            @include flexBox(start, center);
+            column-gap: 0.625rem;
+            .input-default {
+                &.w-215 {
+                    width:135px;
+                }
+                &.w-340 {
+                    width: 200px;
+                }
+                max-width: 100%;
+                height: 40px;
+                border-radius: .25rem;
+                padding: 12px;
+                font-size:13px;line-height:18px;
+            }
+        }
+        .input-jumin { // 주민번호
+            gap: 4px;
+            flex-wrap:wrap;
+            .input-default {
+                width:100px;
+                height: 40px;
+                padding: 12px;
+                font-size:13px;line-height:18px;
+            }
+            .btn-jumin-confirm {
+                height: 40px;
+                height: 40px;
+            }
+        }
+        .input-default {
+            &.w-215 {
+                width:59.722vw;
+            }
+            &.w-340 {
+                width:100%;
+            }
+            &.w-460 {
+                width: 100%;
+                max-width: 100%
+            }
+            &.input-sqare {
+                width:34px;
+                height: 34px;
+            }
+            &.w-215:only-child, &.w-340:only-child, &.w-460:only-child {width:100%;}
+            width: 100%;
+            max-width:max-content;
+            height: 40px;
+            @include border(var(--d-lc5));
+            border-radius: 4px;
+            padding: 10px 8px;
+            font-size:13px;line-height:18px;
+            &::placeholder {
+                font-size:13px;line-height:18px;
+            }
+            &:disabled {
+                font-size:13px;line-height:18px;
+            }
+        }
+        .text-default {
+            @include pre-3();
+            width: 100%;
+            border-radius: 0.25rem;
+            @include border(var(--d-lc5));
+            height: 6.25rem;
+            overflow-y: auto;
+            &:focus {
+                outline: none;
+                border: 1px solid var(--d-primary1);
+            }
+            &::placeholder {
+                color: var(--d-fc4);
+                @include pre-3(1.125rem, 1.625rem);
+            }
+            &:disabled {
+                @include border(var(--d-lc5));
+                background-color: var(--d-bg3);
+                @include pre-3(1.125rem, 1.625rem);
+                color: var(--d-fc4);
+            }
+        }
+        .valid {
+            display: none;
+        }
+        &.success {
+            .input-default {
+                @include border(var(--d-dc-b));
+            }
+            .valid {
+                display: block;
+                color: var(--d-dc-b);
+                @include pre-4(0.9375rem, 1.5rem);
+                margin-top: 0.5rem;
+            }
+        }
+        &.fail {
+            .input-default {
+                @include border(var(--d-dc-r));
+            }
+            .valid {
+                display: block;
+                color: var(--d-dc-r);
+                @include pre-4(0.9375rem, 1.5rem);
+                margin-top: 0.5rem;
+            }
+        }
+    }
+}

@@ -1,0 +1,169 @@
+@import '../base/mixin';
+
+.barTab-wrap {margin-top:20px;}
+//tab: bar+type
+.tab01-ul {
+    border-bottom: 1px solid var(--d-lc2);
+    @include flexBox(start, end);
+    column-gap: 3rem;
+    &.aboutUs-tab {
+        margin-top: 2.5rem;
+        .tab01-li {
+            cursor: pointer;
+            @include pre-3(1.25rem, 1.75rem);
+            padding-bottom: 1.25rem;
+            &.g-5 {
+                @include g-5(1.25rem, 1.875rem);
+            }
+        }
+    }
+    &.intrdcUs {
+        margin: 3.75rem 0;
+        .tab01-li {
+            cursor: pointer;
+            @include g-5(1.25rem, 1.875rem);
+            padding-bottom: 1rem;
+            flex: 1;
+            text-align: center;
+        }
+    }
+    &.find-idPw {margin-top:80px;}
+    .tab01-li {
+        cursor: pointer;
+        @include g-5(1.25rem, 1.875rem);
+        padding-bottom: 1.25rem;
+        border-bottom: 3px solid transparent;
+        @include hoverTrans;
+        &:hover, &.tagTabOn {
+            color: var(--d-primary1);
+            border-bottom: 3px solid var(--d-primary1);
+        }
+    }
+}
+
+//tab: pill+type
+.tab02-ul {
+    display: flex;
+    justify-content: flex-start;
+    column-gap: 0.5rem;
+    &.mb-54 {
+        margin-bottom: 3.375rem;
+    }
+    .tab02-li, .tab03-li {
+        &.intrdcUs {
+            margin-bottom: 3.75rem;
+            @include g-5();
+        }
+        display: block;
+        cursor: pointer;
+        border-radius: 2.5rem;
+        padding: 0.75rem 1.5rem 0.6rem;
+        color: var(--d-fc3);
+        background-color: var(--d-lc1);
+        @include hoverTrans;
+        &:hover, &.tabOn {
+            color: var(--d-bg2);
+            text-decoration: none;
+            background-color: var(--d-primary1);
+        }
+    }
+}
+.pillTab-wrap {
+    .content-tab02-box, .content-tab03-box {
+        display: none;
+        &.tagTabOn {
+            display: block;
+        }
+    }
+}
+@media screen and (max-width: 1024px) {
+    .barTab-wrap {margin-top:0;}
+    .mo-scrolled {
+        width:100% !important;
+        overflow-x: auto !important;
+    }
+    //tab: bar+type
+    .tab01-ul {
+        width:100% !important;
+        overflow-x: auto !important;
+        column-gap: .5rem;
+        &.aboutUs-tab {
+            margin: 30px 0 10px;
+            width: 100%;
+            overflow-x: auto;
+            justify-content: flex-start;
+
+            .tab01-li {
+                flex: 0 0 auto;
+                cursor: pointer;
+                font-size:14px;line-height:20px;
+                padding-bottom: unset;
+                &:not(:first-of-type) {margin-left: 0.5rem;}
+                &.g-5 {
+                    font-size:14px;line-height:20px;
+                }
+            }
+        }
+        &.intrdcUs {
+            margin: 10px 0;
+            width: 100%;
+            overflow-x: auto;
+            .tab01-li {
+                flex: 0 0 auto;
+                cursor: pointer;
+                @include g-5(14px, 20px);
+                padding-bottom: 10px;
+                text-align: center;
+            }
+        }
+        &.find-idPw {margin-top:20px;}
+        .tab01-li {
+            cursor: pointer;
+            text-align: center;
+            @include g-5(14px, 20px);
+            padding-bottom: 10px;
+            border-bottom: 3px solid transparent;
+            width: auto;
+            flex: 0 0 auto;
+            &:not(:first-of-type) {margin-left: 10px;}
+
+        }
+    }
+
+    //tab: pill+type
+    .tab02-ul {
+        display: flex;
+        justify-content: flex-start;
+        column-gap: 8px;
+        width: 100%;
+        overflow-x: auto;
+        padding: 0 16px;
+        &.mb-54 {
+            margin-bottom: 3.375rem;
+        }
+        .tab02-li, .tab03-li {
+            &.intrdcUs {
+                margin-bottom: 14px;
+                padding:11px 14px 9px;
+                font-size:11px;line-height:14px;
+            }
+            flex: 0 0 auto;
+            display: block;
+            cursor: pointer;
+            border-radius: 2.5rem;
+            padding: 8px 10px;
+            color: var(--d-fc3);
+            background-color: var(--d-lc1);
+            @include hoverTrans;
+            @include pre-4(13px, 18px);
+        }
+    }
+    .pillTab-wrap {
+        .content-tab02-box, .content-tab03-box {
+            display: none;
+            &.tagTabOn {
+                display: block;
+            }
+        }
+    }
+}

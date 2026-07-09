@@ -1,0 +1,3035 @@
+@import "../scss/base/mixin";
+
+// 공통 영역 + 가운데 정렬 + 서브타이틀
+section {
+    // display: none;
+    width: 100%;
+    .center-wrap {
+        max-width: 90rem;
+        // 가로 1440px;
+        margin: 0 auto 7.5rem;
+        &.d-instant-wrap {
+            margin-bottom: 0;
+        }
+        &.d-lottery-wrap {
+            margin-bottom: 0px;
+        }
+        &.d-intrvw-wrap {
+            margin-bottom: 0px;
+        }
+        .tit-wrap {
+            @include flexBox(between, center);
+            margin-bottom: 1.875rem;
+            .main-sub-title {
+                color: var(--d-fc1);
+                font-family: 'GmarketSans';
+                font-weight: 700;
+                font-size: 1.75rem; 
+                line-height: 1.75rem; 
+            }
+        }
+    }
+}
+.main-sub-view {
+    display: none;
+}
+.intrvw-btn {
+    background-image: url(../img/main_img/img-btnBg-right.svg);
+    background-repeat: no-repeat;
+    background-size: contain;
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    .btn-mainGo {
+        @include g-5(1.125rem, 1.875rem);
+        padding: 52px 97px 30px 60px;
+        background-image: url(../img/main_icon/icon-btnBg.svg);
+        background-repeat: no-repeat;
+        background-position: right 33px top 43px;
+        background-size: 48px 48px;
+    }
+}
+.lottery-numBox {
+    .numBox-list {
+        @include flexBox(start, center);
+        flex-wrap:wrap;
+        gap:8px;
+        .lottery-ball {
+            @include pre-7(1.125rem, 1.75rem);
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            @include border(var(--d-wf-6n));
+            @include flexBox();
+        }
+    }
+}
+
+// main container 영역
+.container {
+    @include flexBox(center, center);
+    padding-bottom:120px;
+    .main-content-wrap {
+        position:relative;
+        display: grid;
+        grid-template-columns: auto 373px;
+        grid-template-rows: max-content;
+        column-gap: 30px;
+        width:1440px;
+        .img-wrap {
+            position:absolute;top:0;left:0;
+            display: block;
+            width: 100%;height:100% !important;
+            background-color: rgb(212, 212, 212);
+            z-index:1;
+            overflow:hidden;
+            img {
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                width: 100%;height: 100%;
+                object-fit: cover;
+                object-position: center center;
+            }
+            .mo-img {display:none;}
+            &.bg-green {background-color:var(--d-primary1);}
+            &.bg-blue {background-color:var(--d-dc-2n);}
+        }
+        .title-wrap {
+            position:relative;
+            z-index:2;
+            display:flex;
+            flex-direction:column;
+        }
+        // 메인 배너
+        .main-banner {
+            width:100%;
+            border-radius: 20px;
+            overflow:hidden;
+            .img-banner-wrap {
+                position:relative;
+                display:block;
+                width:100%;
+                min-height:527px;
+                /* 2024-11-27 메인배너 통이미지요청 > 변경가능성 있어 남겨둡니다.
+                .float-txt {position:absolute;top:50%;right:140px;max-width:312px;height:max-content;z-index:2;text-align:center;
+                    .txt-main{@include g-7(36px,36px);color:var(--d-fc1);}
+                    .txt-sub{@include g-5(15px,24px);color:var(--d-fc2);display: block;margin-top:14px;}
+                }
+                .title-wrap { max-width:469px;margin-left:60px;row-gap:30px;align-items:flex-start;justify-content:center; word-break:keep-all;
+                    .title-main {padding-top:60px;@include g-7(46px,50px);color: var(--d-fc1);}
+                    .title-sub {max-width:63.9%;@include g-5(18px, 30px);color: var(--d-fc3);}
+                }*/
+            }
+        }
+        // 메인 공지
+        .main-notice-box {
+            width:100%;
+            border-radius: 20px;
+            @include flexBox(center,start);
+            flex-direction:column;
+            row-gap:30px;
+            .notice-title-wrap {display:none;}
+            > div:not(.notice-title-wrap) {position:relative;width:100%;border-radius: 20px;overflow:hidden;}
+            .notice-top {
+                &.swiper {
+                    .swiper-pagination {
+                        //bullets
+                        .swiper-pagination-bullet {
+                            background-color:var(--d-bg2) !important;
+                            opacity:0.8 !important;
+                            &.swiper-pagination-bullet-active {
+                                background-color:var(--d-bg2) !important;
+                                opacity:1 !important;
+                            }
+                        }
+                    }
+                }
+                .img-banner-wrap {
+                    max-height:302px;
+                    min-height:302px;
+                }
+                .title-wrap {
+                    padding:30px 24px;row-gap:16px;
+                    span{color:var(--d-bg2);}
+                    .title-main {
+                        @include g-5(22px,34px);
+                        .txt-unit {display:block;}
+                    }
+                    .title-sub {@include g-5(15px,24px);word-break:break-all;letter-spacing: 0.7px;}
+                }
+            }
+            .notice-bottom {
+                .img-banner-wrap {
+                    min-height:196px;
+                    max-height:196px;
+                }
+                .title-wrap {
+                    padding:30px 24px;
+                    row-gap:6px;
+                    span{color:var(--d-bg2);}
+                    .title-main {
+                        @include g-5(22px,34px);
+                        .txt-strong {color:var(--d-fc1);}
+                        .txt-unit {
+                            display:block;
+                            &.date {font-size:15px;line-height:24px;color:var(--d-fc3);}
+                        }
+                    }
+                    .title-sub {margin-top:2px;@include g-5(15px,24px);word-break:break-all;color:var(--d-fc3);}
+                }
+            }
+        }
+    }
+    @media screen and (max-width:1440px) {
+        padding:0 16px 80px;
+        .main-content-wrap {
+            grid-template-columns: auto 282px;
+            column-gap: 10px;
+            width:1208px;
+            // 메인 배너
+            .main-banner {
+                .img-banner-wrap {
+                    min-height:425px;
+                }
+            }
+            // 메인 공지
+            .main-notice-box {
+                row-gap:10px;
+                .notice-top {
+                    .img-banner-wrap {
+                        max-height:252px;
+                        min-height:252px;
+                    }
+                    .title-wrap {
+                        padding:30px 24px;row-gap:16px;
+                        span{color:var(--d-bg2);}
+                        .title-main {
+                            @include g-5(22px,34px);
+                            .txt-unit {display:block;}
+                        }
+                        .title-sub {@include g-5(15px,24px);word-break:break-all;letter-spacing: 0.7px;}
+                    }
+                }
+                .notice-bottom {
+                    .img-banner-wrap {
+                        max-height:164px;
+                        min-height:164px;
+                    }
+                    .title-wrap {
+                        .title-main {
+                            font-size: 20px;
+                            line-height: 28px;
+                            letter-spacing: -1px;
+                            .txt-unit.date {letter-spacing:-0.1px;}
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media screen and (max-width:1240px) {
+        padding:0 16px 30px;
+        .main-content-wrap {
+            display:flex;
+            flex-direction:column;
+            justify-content:center;align-items: flex-start;
+            row-gap: 24px;
+            width:100%;
+            height:max-content;
+            .swiper {
+                .swiper-pagination {
+                    width:100%;
+                    &.swiper-pagination-fraction {
+                        //number
+                        bottom:0;
+                        width:calc(100% - 32px) !important;
+                        height:max-content !important;
+                        padding-left: 6px;
+                        color:var(--d-fc3) !important;
+                        font-size:3.33vw;line-height:4.44vw;
+                        text-align:left;
+                        .swiper-pagination-current {
+                            color:var(--d-primary1) !important;
+                        }
+                    }
+                }
+            }
+            // 메인 배너
+            .main-banner {
+                .swiper-pagination {bottom:19px !important;}
+                width:100%;
+                border-radius:unset;
+                height:49.39vw !important;
+                .img-banner-wrap, .img-wrap {height:49.39vw;min-height:162px;border-radius:4.268vw;overflow:hidden;}
+                .img-banner-wrap {
+                    // height:49.39vw;
+                    .img-wrap {
+                        // height:49.39vw;
+                        padding-bottom:0;
+                        background-color:#fff;
+                        img {
+                            object-fit: fill;
+                        }
+                        img:first-child {display:none;}
+                        .mo-img {display:block;}
+                    }
+                }
+            }
+            // 메인 공지
+            .main-notice-box {
+                width:100%;height:100%;
+                border-radius: 14px;
+                @include flexBox(center,start);
+                flex-direction:column;
+                row-gap:6px;
+                .notice-title-wrap {
+                    display:flex;justify-content:space-between;align-items:center;
+                    width:100%;
+                    .txt-title {
+                        @include g-7(4.2vw,5.5vw);
+                    }
+                }
+                > div:not(.notice-title-wrap) {border-radius:unset;}
+                .notice-top {
+                    height:31vw;
+                    .img-banner-wrap, .img-banner {height:25vw;min-height:92px;border-radius:4.268vw;overflow:hidden;}
+                    .img-wrap {height:100%;padding-bottom:0;}
+                    .title-wrap {
+                        padding: 5.55vw;
+                        row-gap:2px;
+                        .title-main {
+                            font-size: 3.899vw;
+                            line-height:5.7vw;
+                            .txt-unit {display:inline-block;vertical-align:middle}
+                        }
+                        .title-sub {
+                            @include ellipsis(1);
+                            @include pre-3(3.2vw, 5vw);
+                            letter-spacing:-0.3px;
+                        }
+                    }
+                }
+                .notice-bottom {display:none;}
+            }
+        }
+    }
+}
+
+// ========= 바로구매 start =========
+.d-buyDirect {
+    display: none;
+}
+// ========= 바로구매 end =========
+
+// ========= 추첨식 복권 start =========
+.d-lottery {
+    // display: none;
+    background-color: var(--d-bg8);
+    padding: 5rem 0;
+    margin-bottom: 7.5rem;    
+}
+.lottery-box-wrap {
+    @include gridBox(3);
+    grid-template-rows: auto;
+    column-gap: 1.875rem;
+    row-gap: 1.875rem;
+    @media screen and (max-width:1440px){gap: 10px;}
+    .lottery-box-text {
+        // width: 460px;
+        .box-txt {
+            @include g-5(1.125rem, 1.875rem);
+            color: var(--d-fc3);
+        }
+        .box-imgWrap {
+            margin-top: 6.25rem;
+            @include flexBox(center, end);
+            figure {
+                margin: 0 0 0;
+            }
+            @media screen and (max-width:1440px) {
+                width: 21.944vw;
+            }
+        }
+    }
+    .lottery-box {
+        // width: 460px;
+        @include flexBox(start, center);
+        flex-direction: column;
+        min-height: 498px;
+        padding: 1.563vw;
+        margin-right:0 !important;
+        @include border(var(--d-lc5));
+        background-color: var(--d-bg2);
+        border-radius: 1.25rem;
+        overflow: hidden;
+        @media screen and (max-width:1440px){padding:16px;}
+        &.pt-30 {
+            padding: 0;
+            padding-top: 1.875rem;
+        }
+        figure:first-child:not(.main-tooltip) {height:40px;vertical-align: middle;
+            img {height:100%;}
+        }
+        .btn-mainRecWrap {
+            margin-top: 25px;
+            @include flexBox(center, center);
+            column-gap: 0.833vw;
+            .btn-rec01 {
+                // flex: 1;
+                column-gap: 0.833vw;
+                @include g-5();
+                letter-spacing:-1px;
+                max-width:192px;
+            }
+        }
+        .swiper {
+            width: 20.833vw;
+            @media screen and (max-width:1440px) {
+                width:24.833vw;
+            }
+            .swiper-slide {width:100% !important;}
+            &.lt645 {
+                .swiper-wrapper {
+                    .lt645-inbox {
+                        .lt645-head {
+                            @include flexBox(start, center);
+                            flex-direction: column;
+                            padding:22px 0 16px;
+                            border-bottom: 1px solid var(--d-lc2);
+                            .lt645-round {
+                                @include g-5(1.375rem, 2.125rem);
+                            }
+                            .lt645-date {
+                                @include pre-4(0.9375rem, 1.5rem);
+                                color: var(--d-fc3);
+                            }
+                        }
+                        .lt645-numBox {
+                            @include flexBox();
+                            height: 140px;
+                            padding: 0 0.833vw;
+                            .lt645-list {
+                                display: grid;
+                                grid-template-columns: 40px 40px 40px 40px 40px 40px 20px 40px;
+                                align-items:center;
+                                grid-template-rows: max-content;
+                                column-gap: 0.38vw;
+                                .lt-ball {
+                                    @include pre-7(1rem, 1.75rem);
+                                    width: 40px;
+                                    height: 40px;
+                                    border-radius: 50%;
+                                    color: var(--d-bg2);
+                                    @include flexBox();
+                                    &.plus {
+                                        width: 20px;
+                                        height: 20px;
+                                        img {width:100%;height:100%;}
+                                    }
+                                }
+                                @media screen and (max-width:1440px) {
+                                    grid-template-columns: 36px 36px 36px 36px 36px 36px 18px 36px;
+                                    .lt-ball {
+                                        width:36px;
+                                        height:36px;
+                                        &.plus {
+                                            width: 18px;
+                                            height: 18px;
+                                        }    
+                                    }
+                                }
+                            }
+                        }
+                        .lt645-winningInfo {
+                            @include flexBox();
+                            flex-direction: column;
+                            .info-txt {
+                                @include g-5(0.9375rem, 1.5rem);
+                                color: var(--d-fc3);
+                                margin-bottom: 0.375rem;
+                            }
+                            .info-winning-num {
+                                @include flexBox(center, start);
+                                .info-winning-money {
+                                    @include pre-7(2rem, 2rem);
+                                    margin-top: 0.25rem;
+                                    margin-right: 0.25rem;
+                                }
+                                .info-won {
+                                    @include g-5(1.875rem, 2.75rem);
+                                    margin-right: 0.5rem;
+                                }
+                                .info-unit {
+                                margin-top: 0.5rem;
+                                    @include pre-3(1.125rem, 1.625rem);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            &.wf720 {
+                .swiper-wrapper {
+                    .wf720-inbox {
+                        .wf720-head {
+                            @include flexBox(start, center);
+                            flex-direction: column;
+                            padding:22px 0 16px;
+                            border-bottom: 1px solid var(--d-lc2);
+                            .wf720-round {
+                                @include g-5(1.375rem, 2.125rem);
+                            }
+                            .wf720-date {
+                                @include pre-4(0.9375rem, 1.5rem);
+                                color: var(--d-fc3);
+                            }
+                        }
+                        .wf720-numBox {
+                            @include flexBox();
+                            flex-direction: column;
+                            height: 144px;
+                            .wf720-list {
+                                width: 100%;
+                                @include flexBox(between, center);
+                                flex-direction: row;
+                                margin-top: 0.75rem;
+                                .wf720-tit {
+                                    @include g-5(0.9375rem, 1.5rem);
+                                }
+                                .wf720-num-list {
+                                    @include flexBox(end, center);
+                                    column-gap: 0.38vw;
+                                    &.color-gray {
+                                        color: var(--d-fc3);
+                                    }
+                                    .wf-ball {
+                                        @include g-7(18px, normal);
+                                        width: 40px;
+                                        height: 40px;
+                                        @media screen and (max-width:1440px) {
+                                            width:36px;
+                                            height:36px;
+                                        }
+                                        border-radius: 50%;
+                                        @include flexBox();
+                                    }
+                                    .num-jo {
+                                        display: flex;
+                                        align-items: center;
+                                        @include g-5(0.9375rem, 1.5rem);
+                                        color: var(--d-fc3);
+                                    }
+                                }
+                            }
+                        }
+                        .wf720-winningInfo {
+                            @include flexBox();
+                            flex-direction: column;
+                            .info-txt {
+                                @include g-5(0.9375rem, 1.5rem);
+                                color: var(--d-fc3);
+                                margin-bottom: 0.375rem;
+                            }
+                            .info-winning-num {
+                                @include flexBox(center, start);
+                                flex-direction: row;
+                                .info-month {
+                                    @include g-5(1.875rem, 2.75rem);
+                                    margin-right: 0.5rem;
+                                }
+                                .info-winning-money {
+                                    @include pre-7(2rem, 2rem);
+                                    margin-top: 0.25rem;
+                                    margin-right: 0.25rem;
+                                }
+                                .info-year {
+                                    @include pre-7(2rem, 2rem);
+                                    margin-top: 0.25rem;
+                                    margin-right: 0.25rem;
+                                }
+                                .info-won {
+                                    @include g-5(1.875rem, 2.75rem);
+                                }
+                                .info-unit {
+                                    @include pre-3(1.125rem, 1.625rem);
+                                }
+                                figure.info-unit {
+                                    width:40px;height:40px;
+                                    img {width:100%;height:100%;}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .swiper-button-next,
+            .swiper-button-prev {
+                @include hoverTrans();
+                top:46px !important;
+                width:48px !important;
+                height:48px !important;
+                z-index:500;
+                &.swiper-button-disabled {opacity: .5;}
+                &::after {
+                    content: '';
+                    display: inline-block;
+                    width: 48px;
+                    height: 48px;
+                    @include hoverTrans();
+                    background-position: center;
+                    background-repeat: no-repeat;
+                    background-size: calc(100% - 2px);
+                    box-sizing: border-box;
+                }
+            }
+            .swiper-button-next {
+                right:0 !important;
+                &::after {
+                    content: '';
+                    background-image: url(../img/icon/icon-btn-gallery-right.svg);
+                }
+                &:hover {
+                    &::after {
+                        background-image: url(../img/icon/icon-btn-gallery-right-hover.svg);
+                    }
+                }
+            }
+            .swiper-button-prev {
+                left:0 !important;
+                &::after {
+                    content: '';
+                    background-image: url(../img/icon/icon-btn-gallery-left.svg);
+                }
+                &:hover {
+                    &::after {
+                        background-image: url(../img/icon/icon-btn-gallery-left-hover.svg);
+                    }
+                }
+            }
+
+        }
+        .lottery-boxWrap {
+            width: 100%;
+            .lottery-wrapper {
+                .lottery-inbox {
+                    .lottery-head {
+                        @include flexBox(start, center);
+                        flex-direction: column;
+                        padding:22px 0 16px;
+                        border-bottom: 1px solid var(--d-lc2);
+                        .head-wrap {
+                            @include flexBox();
+                            column-gap: 0.25rem;
+                            .head-round {
+                                @include g-5(1.375rem, 2.125rem);
+                            }
+                            .main-main-tooltip {
+                                position: relative;
+                            }
+                        }
+                        .head-date {
+                            @include pre-4(0.9375rem, 1.5rem);
+                            color: var(--d-fc3);
+                        }
+                    }
+                    .lottery-numBox {
+                        @include flexBox();
+                        height: 88px;
+                        padding: 0 1rem;
+                        .numBox-list {
+                            position:relative;
+                            display: grid;
+                            grid-template-columns: 40px 40px 40px 40px 40px 20px 40px;
+                            grid-template-rows: max-content;
+                            column-gap: 0.625rem;
+                            &.view-all-box {
+                                grid-template-columns: 40px 40px 40px 40px 40px 40px 104px;
+                                column-gap: 0.4rem;
+                            }
+                            .lottery-ball {
+                                @include pre-7(1.125rem, 1.75rem);
+                                width: 2.5rem;
+                                height: 2.5rem;
+                                border-radius: 50%;
+                                @include border(var(--d-wf-6n));
+                                @include flexBox();
+                                &.bonus {
+                                    background-color: var(--d-wf-4n);
+                                    color: var(--d-bg2);
+                                    @include border(transparent);
+                                }
+                                &.plus {
+                                    @include border(transparent);
+                                    margin: .625rem 0 0;
+                                    width: 20px;
+                                    height: 20px;
+                                }
+                            }
+                            .btn-viewAll {
+                                position:absolute;top:0;right:0;
+                                padding: 8px 14px 8px 32px;
+                                color: var(--d-fc1);
+                                border-radius: 2.5rem;
+                                border: 1px solid var(--d-fc2);
+                                background-color: var(--d-bg3);
+                                background-image: url(../img/main_icon/icon-mainViewAll.svg);
+                                background-repeat: no-repeat;
+                                background-position: left 14px center;
+                                background-size: 0.875rem 0.875rem;
+                                &::before {
+                                    content: '';
+                                    display: inline-block;
+                                    position:absolute;top:0;left:-1%;
+                                    width:100%;height:100%;
+                                    box-shadow:-20px 0px 5px rgba(255,255,255,0.7);
+                                }
+                            }
+                        }
+                    }
+                    .lottery-winningInfo {
+                        @include flexBox();
+                        flex-direction: column;
+                        margin-bottom: 1.625rem;
+                        .info-txt {
+                            @include g-5(0.9375rem, 1.5rem);
+                            color: var(--d-fc3);
+                            margin-bottom: 0.375rem;
+                        }
+                        .info-winning-num {
+                            @include flexBox(center, start);
+                            .info-winning-money {
+                                @include pre-7(2rem, 2rem);
+                                margin-top: 0.25rem;
+                                margin-right: 0.25rem;
+                            }
+                            .info-won {
+                                @include g-5(1.875rem, 2.75rem);
+                                margin-right: 0.5rem;
+                            }
+                        }
+                    }
+                    .lottery-tail {
+                        background-color: var(--d-bg1);
+                        padding: 1.875rem 0;
+                        .realtime-txt {
+                            text-align: center;
+                            @include g-5(0.9375rem, 1.5rem);
+                            color: var(--d-fc3);
+                            margin-bottom: 0.635rem;
+                        }
+                        .realtime-money {
+                            @include flexBox(center, start);
+                            margin-bottom: 1.5rem;
+                            .realtime-num {
+                                @include g-7(2rem, 2rem);
+                                margin-top: 0.3rem;
+                            }
+                            .realtime-won {
+                                @include g-5(1.875rem, 2.75rem);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+}
+@media screen and (max-width:1920px) {
+    //추첨식 전체보기
+    .popup-wrap {
+        .lottery-box-wrap {
+            @include gridBox(1);
+            max-width: 420px;
+            margin: 0 auto;
+        }
+    }
+}
+
+
+// ========= 추첨식 복권 end =========
+
+
+
+
+// ========= 판매점 검색 start =========
+.storeScrh-tit {
+    position: relative;
+    .storeInfo-wrap {
+        position: absolute;
+        left: 175px;
+        bottom: 0;
+    }
+}
+.storeScrh-box {
+    border-radius: 6.25rem;
+    border: 3px solid var(--d-fc2);
+    padding: 1.5rem 2.5rem;
+    display: grid;
+    grid-template-columns: 62% 38%;
+    grid-template-rows: max-content;
+    .storeScrh-inbox01 {
+        padding-right: 5.375rem;
+        border-right: 1px solid var(--d-lc2);
+        display: grid;
+        grid-template-columns:43px 45% 45%;
+        grid-template-rows: max-content;
+        column-gap: 1.125rem;
+
+    }
+    .storeScrh-inbox02 {
+        padding-left: 5.375rem;
+        display: grid;
+        grid-template-columns: 43px calc(100% - 62px);
+        grid-template-rows: max-content;
+        column-gap: 1.125rem;
+    }
+    .storeSrch-item {
+        .storeScrh-item-head {
+            @include flexBox(start, center);
+            @include g-5(1.375rem, 2.125rem);
+        }
+        .main-select-box {
+            // overflow: hidden;
+            border-radius: 6.25rem;
+        }
+
+    }
+}
+// ========= 판매점 검색 end =========
+
+// ========= 즉석식 복권 start =========
+.instant-pcWrap {
+    // display: none;
+    max-width: 93.75rem;
+    // 스와이퍼에서 좌우 1.5rem 패딩된 값 포함
+    margin: 0 auto;
+    .instant-box-pc {
+        .swiper {
+            padding: 0 1.5rem;
+            &.offLine-store {
+                .swiper-wrapper {
+                    .lottery-box {
+                        border-radius: 1.25rem;
+                        @include border(var(--d-lc5));
+                        padding: 0.875rem 1.875rem 1.25rem;
+                        @include hoverTrans;
+                        &:hover {
+                            @include border(var(--d-primary1));
+                            @include boxShadow;
+                        }
+                        .box-head {
+                            @include flexBox(between, center);
+                            .lottery-name {
+                                @include g-5(1.125rem, 1.875rem);
+                            }
+                            .round-num {
+                                width: 3rem;
+                                height: 3rem;
+                                border-radius: 50%;
+                                @include border(var(--d-lc3));
+                                @include flexBox();
+                                @include pre-4(0.9375rem, 1.25rem);
+                            }
+                        }
+                        .box-img {
+                            margin-top: 0.25rem;
+                            border-radius: 0.625rem;
+                            overflow: hidden;
+                            img {
+                                object-fit: cover;
+                                width: 100%;
+                            }
+                        }
+                        .box-tail {
+                            margin-top: 0.9375rem;
+                            padding-bottom: 1.25rem;
+                            border-bottom: 1px solid var(--d-lc1);
+                            .box-tail-row {
+                                &:not(:last-child) {
+                                    margin-bottom: 0.5rem;
+                                }
+                                @include flexBox(between, center);
+                                .tail-tit {
+                                    @include g-5(1rem, 1.5rem);
+                                    color: var(--d-fc3);
+                                }
+                                .tail-txt {
+                                    @include g-5(1rem, 1.5rem);
+                                }
+                            }
+                        }
+                        .box-btnWrap {
+                            margin-top: 0.875rem;
+                            @include flexBox();
+                            column-gap: 0.5rem;
+                            .btn-pill01 {
+                                color:var(--d-fc1);
+                                &:hover {
+                                    border: 1px solid var(--d-fc1);
+                                }
+                            }
+                        }                   
+                    }
+                }
+                // 즉석식 판매점 스와이퍼 버튼
+                .btn-offline-store {
+                    position: absolute;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    // z-index: 1200;
+                    &.swiper-button-next {
+                        
+                        &.swiper-button-disabled {
+                            opacity: .5;
+                        }
+                        &:hover {
+                            &::after {
+                                background-image: url(../img/icon/icon-btn-gallery-right-hover.svg);
+                            }
+                        }
+                        &::after {
+                            content: '';
+                            display: inline-block;
+                            background-image: url(../img/icon/icon-btn-gallery-right.svg);
+                            background-repeat: no-repeat;
+                            width: 3rem;
+                            height: 3rem;
+                            position: absolute;
+                            top: 50%;
+                            left: -13px;
+                            transform: translateY(-50%);
+                            @include hoverTrans();
+                        }
+                    }
+                    &.swiper-button-prev {
+                        @include hoverTrans();
+                        &.swiper-button-disabled {
+                            opacity: .5;
+                        }
+                        &:hover {
+                            &::after {
+                                background-image: url(../img/icon/icon-btn-gallery-left-hover.svg);
+                            }
+                        }
+                        &::after {
+                            content: '';
+                            display: inline-block;
+                            background-image: url(../img/icon/icon-btn-gallery-left.svg);
+                            background-repeat: no-repeat;
+                            width: 3rem;
+                            height: 3rem;
+                            position: absolute;
+                            top: 50%;
+                            left: -9px;
+                            transform: translateY(-50%);
+                            @include hoverTrans();
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+.instant-box-ul {
+    display:none;
+}
+.instant-box {
+    // display: none;
+    max-width: 90rem;
+    // 가로 1500px;
+    margin: 0 auto 7.5rem;
+
+    .instant-tabWrap {
+        .offLine-store {
+            @include gridBox(4);
+            column-gap: 1.875rem;
+            row-gap: 1.875rem;
+            display: none;
+            .lottery-box {
+                border-radius: 1.25rem;
+                @include border(var(--d-lc5));
+                padding: 0.875rem 1.875rem 1.25rem;
+                @include hoverTrans;
+                &:hover {
+                    @include border(var(--d-primary1));
+                    @include boxShadow;
+                }
+                .box-head {
+                    @include flexBox(between, center);
+                    .lottery-name {
+                        @include g-5(1.125rem, 1.875rem);
+                    }
+                    .round-num {
+                        width: 3rem;
+                        height: 3rem;
+                        border-radius: 50%;
+                        @include border(var(--d-lc3));
+                        @include flexBox();
+                        @include pre-4(0.9375rem, 1.25rem);
+                    }
+                }
+                .box-img {
+                    margin-top: 0.25rem;
+                    border-radius: 0.625rem;
+                    overflow: hidden;
+                    img {
+                        object-fit: cover;
+                        width: 100%;
+                    }
+                }
+                .box-tail {
+                    margin-top: 0.9375rem;
+                    padding-bottom: 1.25rem;
+                    border-bottom: 1px solid var(--d-lc1);
+                    .box-tail-row {
+                        &:not(:last-child) {
+                            margin-bottom: 0.5rem;
+                        }
+                        @include flexBox(between, center);
+                        .tail-tit {
+                            @include g-5(1rem, 1.5rem);
+                            color: var(--d-fc3);
+                        }
+                        .tail-txt {
+                            @include g-5(1rem, 1.5rem);
+                        }
+                    }
+                }
+                .box-btnWrap {
+                    margin-top: 0.875rem;
+                    @include flexBox();
+                    column-gap: 0.5rem;
+                }                   
+            }
+        }
+        .onLine-store {
+            margin-top: 1.875rem;
+            @include gridBox(4);
+            column-gap: 1.875rem;
+            .lottery-box {
+                border-radius: 1.25rem;
+                @include border(var(--d-lc5));
+                padding: 1.5rem 1.875rem 1.25rem;
+                @include hoverTrans;
+                &:hover {
+                    @include border(var(--d-primary1));
+                    @include boxShadow;
+                }
+                .box-head {
+                    @include flexBox(between, center);
+                    .lottery-name {
+                        @include g-5(1.125rem, 1.875rem);
+                    }
+                    .round-num {
+                        width: 3rem;
+                        height: 3rem;
+                        border-radius: 50%;
+                        @include border(var(--d-lc3));
+                        @include flexBox();
+                        @include pre-4(0.9375rem, 1.25rem);
+                    }
+                }
+                .box-img {
+                    margin-top: 0.25rem;
+                    border-radius: 0.625rem;
+                    overflow: hidden;
+                    img {
+                        object-fit: cover;
+                        width: 100%;
+                    }
+                }
+                .box-tail {
+                    margin-top: 0.9375rem;
+                    padding-bottom: 1.25rem;
+                    border-bottom: 1px solid var(--d-lc1);
+                    .box-tail-row {
+                        &:not(:last-child) {
+                            margin-bottom: 0.5rem;
+                        }
+                        @include flexBox(between, center);
+                        .tail-tit {
+                            @include g-5(1rem, 1.5rem);
+                            color: var(--d-fc3);
+                        }
+                        .tail-txt {
+                            @include g-5(1rem, 1.5rem);
+                        }
+                    }
+                }
+                .box-btnWrap {
+                    margin-top: 0.875rem;
+                    @include flexBox();
+                    column-gap: 0.5rem;
+                    .btn-pill01 {
+                        color:var(--d-fc1);
+                        &:hover {
+                            border: 1px solid var(--d-fc1);
+                        }
+                    }
+                }                   
+            }
+        }
+        .view-instant {
+            display: none;
+        }
+    }
+}
+// 팝업관련
+.pop-body {
+    .main-pop-tit {
+        @include g-5(15px, 24px);
+        margin-bottom: 12px;
+        &:not(:first-child) {
+            margin-top: 30px;
+        }
+    }
+    .offLine-store, .onLine-store {
+        @include gridBox(2);
+        gap:6px;
+        overflow: hidden;
+        .lottery-box {
+            @include border(var(--d-lc5));
+            padding-bottom: 4px;
+            border-radius: 14px;
+            padding: 12px 0px 4px;
+            overflow:hidden;
+            .box-head {
+                @include flexBox(between, center);
+                padding-left:12px;
+                padding-right:12px;
+                .lottery-name {
+                    @include g-5(13px,18px);
+                }
+                .round-num {
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    @include border(var(--d-lc3));
+                    @include flexBox();
+                    @include pre-4(12px,14px);
+                }
+            }
+            .box-img {
+                margin:8px 10px 0;
+                border-radius: 6px;
+                overflow: hidden;
+                img {
+                    object-fit: cover;
+                    width: 100%;
+                }
+            }
+            .box-tail {
+                margin-top:8px;
+                padding:0 12px 12px;
+                border-bottom: 1px solid var(--d-lc1);
+                .box-tail-row {
+                    &:not(:last-child) {
+                        margin-bottom: 0.5rem;
+                    }
+                    @include flexBox(between, center);
+                    .tail-tit,.tail-txt {
+                        font-size:12px;line-height:14px;
+                        letter-spacing:-0.3px;
+                    }
+                }
+            }
+            .box-btnWrap {
+                margin-top: 0px;
+                @include flexBox(between, center);
+                column-gap: 0;
+                > button {
+                    width:100%;
+                    min-width:100%;
+                    border:none;
+                    border-radius:0;
+                    font-size:11px;line-height:14px;
+                    letter-spacing:-0.7px;
+                }
+                &:has(.btn-pill02) {
+                    > button {
+                        &.btn-pill02 {
+                            width:40%;min-width:40%;
+                            margin:0 auto;
+                            border-left:0;
+                        }
+                        width:59%;
+                        min-width:59%;
+                    }
+                }
+            }                   
+        }
+    }
+}
+
+// ========= 즉석식 복권 end =========
+
+// ========= 당첨 소감 한마디 start =========
+.d-winner {
+    &.mt-240 {
+        margin-top: 240px;
+    }
+}
+.winner-box {
+    border-radius: 6.25rem;
+    border: 3px solid var(--d-fc2);
+    padding: 1.5rem 2.5rem;
+    position: relative;
+    background-color: var(--d-bg2);
+    &::before {
+        content: '';
+        display: inline-block;
+        background-image: url(../img/main_img/img-winnerShort.svg);
+        background-repeat: no-repeat;
+        background-size: contain;
+        position: absolute;
+        top: -182.5px;
+        right: 146px;
+        width: 180px;
+        height: 180px;
+    }
+    .swiper {
+        &.winnerShort {
+            width: 100%;
+            height: 40px;
+            .inshort-item {
+                display: grid;
+                grid-template-columns: 13% 17% 53% 17%;
+                grid-template-rows: max-content;
+                .game-name {
+                    @include flexBox(center, center);
+                    width: fit-content;
+                    padding: 0.5rem 0.875rem;
+                    @include pre-4(0.9875rem, 1.5rem);
+                    color: var(--d-primary1);
+                    border-radius: 2.5rem;
+                    background-color: var(--d-second13);
+                    margin-right: 1.25rem;
+                }
+                .game-money {
+                    @include flexBox(start, center);
+                    @include g-5(0.9875rem, 1.5rem);
+                    .money-tit {
+                        color: var(--d-fc3);
+                    }
+                }
+                .winner-inshort {
+                    padding-top: 3px;
+                    @include g-5(1.25rem, 2.125rem);
+                    @include ellipsis;
+                    word-break: break-all;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 1;
+                    -webkit-box-orient: vertical;
+                }
+                .mem-info {
+                    @include flexBox(end, center);
+                    column-gap: 1.875rem;
+                    @include pre-4(0.9875rem, 1.5rem);
+                    color: var(--d-fc3);
+                }
+            }
+        }
+    }
+}
+// ========= 당첨 소감 한마디 end =========
+
+// ========= 건전한 복권문화 영역 start =========
+.cltre-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1.875rem;
+    row-gap: 1.875rem;
+    .cltre-item {
+        padding: 1.875rem;
+        border-radius: 1.25rem;
+        border: 1px solid var(--d-lc1);
+        box-shadow: 0 3px 20px 10px rgba(0, 0, 0, 0.03) ;
+        @include flexBox(between, center);
+        color: var(--d-fc1);
+        text-decoration: none;
+        .cltre-item-txt {
+            .cltre-item-title {
+                @include g-5( 1.375rem, 1.875rem);
+                margin-bottom: 1.125rem;
+            }
+            .cltre-item-detail {
+                @include g-5(0.9375rem, 1.5rem);
+                margin-bottom: 1.5rem;
+            }
+        }
+    }
+}
+// ========= 건전한 복권문화 영역 end= ========
+
+// =========== 인쇄복권 1등 당첨자 인터뷰 start =========== 
+.intrvw-boxWrap {
+    max-width: 90rem;
+    // 가로 1440px;
+    margin: 0 auto 7.5rem;
+    .intrvw-box {
+        position: relative;
+    
+        .intrvw-inbox {
+            background-color: var(--d-second1);
+            border-radius: 1.25rem;
+            padding: 1.875rem 1.875rem 7.625rem;
+            background-image: url(../img/main_img/img-intrvwBg01.svg);
+            background-repeat: no-repeat;
+            background-position: right 228px bottom 0;
+            @include gridBox(4);
+            column-gap: 1.875rem;
+            .intrvw-item {
+                padding: 1.875rem;
+                border-radius: 1.25rem;
+                background-color: var(--d-second12);
+                .game-name {
+                    @include g-5(1.125rem, 1.875rem);
+                    color: var(--d-fc3);
+                    margin-bottom: 1.125rem;
+                }
+                .game-money {
+                    @include g-7(1.25rem, 1.5rem);
+                    margin-top: 0.625rem;
+                }
+                .intrvw-sub {
+                    margin-top: 0.875rem;
+                    @include ellipsis(2);
+                    * {
+                        font-family: 'GmarketSans' !important;
+                        font-weight: 500 !important;
+                        font-size:20px !important;line-height:34px !important;
+                    }
+                }
+                .intrvw-date {
+                    text-align: right;
+                    @include pre-4(0.9375rem, 1.5rem);
+                    color: var(--d-fc3);
+                }
+                &:nth-child(2) {
+                    position: relative;
+                    &::before {
+                        content: '';
+                        display: inline-block;
+                        background-image: url(../img/main_img/img-intrvwBg02.svg);
+                        background-repeat: no-repeat;
+                        background-size: contain;
+                        position: absolute;
+                        top: -144px;
+                        left: 29px;
+                        width: 122px;
+                        height: 144px;
+                    }
+                }
+            }
+        }
+    }
+}
+// =========== 인쇄복권 1등 당첨자 인터뷰 end=========== 
+
+// ========= 고객센터 start =========
+.cstmer-box {
+    display: grid;
+    @include gridBox(1);
+    column-gap: 1.875rem;
+    .cstmer-inbox01 {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        column-gap: 1.875rem;
+        margin-bottom: 1.875rem;
+        .cstmerBox-item01 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: 1fr 1fr;
+            column-gap: 1.875rem;
+            row-gap: 1.875rem;
+            .boxItem-detail {
+                &:hover {
+                    color: var(--d-fc1);
+                    text-decoration: none;
+                }
+                padding: 1.875rem;
+                border-radius: 1.25rem;
+                border: 1px solid var(--d-lc1);
+                box-shadow: 0 3px 20px 10px rgba(0, 0, 0, 0.03) ;
+                @include flexBox(between, center);
+                .boxItem-txt {
+                    @include g-5(1.375rem, 1.875rem);
+                    .mo-clean-br {
+                        display: none;
+                    }
+                }
+            }
+        }
+        .cstmerBox-item02 {
+            .d-sns-inbox {
+                padding: 1.875rem;
+                border-radius: 1.25rem;
+                border: 1px solid var(--d-lc1);
+                background-color: var(--d-bg4);
+                .boxItem-sns {
+                    @include flexBox(between, center);
+                    margin-bottom: 1.625rem;                  
+                    .boxSns-txt {
+                        @include g-5(1.125rem, 1.75rem);
+                    }
+                    .boxSns-icon {
+                        display: flex;
+                        height: 1.75rem;
+                        column-gap: 6px;
+                    }
+                    
+                }
+                .boxItem-video {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 1.25rem;
+                    overflow: hidden;
+                    > div:empty {
+                        content:'';display:block;
+                        width:100%;height:100%;background-color:var(--d-lc3);
+                    }
+                }
+            }
+        }
+        .cstmerBox-item03 {
+            padding: 1.875rem;
+            border-radius: 1.25rem;
+            background-color: var(--d-primary1);
+            .d-clean-a {
+                text-decoration: none;
+                color: var(--d-bg2);
+                .d-clean-inbox {
+                    background-image: url(../img/main_img/img-clean-bg.svg);
+                    background-repeat: no-repeat;
+                    background-position: 12.25rem 0;
+                    background-size: 6.25rem;
+                    .d-clean-title {
+                        @include g-5( 1.125rem, 1.75rem);
+                        color: var(--d-second1);
+                        margin-bottom: 1.375rem;
+                    }
+                    .d-clean-txt {
+                        @include g-5( 1.375rem, 1.875rem);
+                        margin-bottom: 2.5rem;
+                        .pc-clean-br {
+                            display: block
+                        }
+                    }
+                    .d-clean-info {
+                        @include g-5( 0.9375rem, 1.5rem);
+                        margin-bottom: 0.625rem;
+                    }
+                    .d-clean-tel {
+                        @include g-7(1.5rem, 1.5rem);
+                    }
+                }
+            }
+        }
+    }
+    .cstmer-inbox02 {
+        @include gridBox(2);
+        column-gap: 1.875rem;
+        .cstmer-board {
+            flex: 1;
+            padding: 1.875rem;
+            border-radius: 1.25rem;
+            border: 1px solid var(--d-lc1);
+            overflow: hidden;
+            .cstmer-board-title {
+                @include flexBox(between, center);
+                margin-bottom: 1.625rem;
+                .board-name {
+                    @include g-5(1.125rem, 1.75rem);
+                    
+                }
+            }
+            .cstmer-board-content {
+                .board-content-ul {
+                    display: flex;
+                    flex-direction: column;
+                    row-gap: 1rem;
+                    .board-content-li {
+                        @include flexBox(between, center);
+                        column-gap: 0.875rem;
+                        .board-sbjct {
+                            color: var(--d-fc1);
+                            @include g-5(1.375rem, 1.875rem);
+                            @include ellipsis;
+                            word-break: break-all;
+                            display: -webkit-box;
+                            -webkit-line-clamp: 1;
+                            -webkit-box-orient: vertical;
+                            &:hover {
+                                color: var(--d-fc1);
+                                text-decoration: none;
+                            }
+                        }
+                        .board-date {
+                            color: var(--d-fc3);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .cstmer-tab-ul {
+        display: none;
+    }
+}
+// ========= 고객센터 end=========
+
+
+// ========= 간소화페이지 start =========
+.d-simplify-cont {
+    width: 100%;
+    .center-wrap {
+        max-width: 90rem;
+        margin: 0 auto;
+        display:flex;flex-direction:column;
+        row-gap:60px;
+        .simplify-box {
+            border-radius: 1.25rem;
+            @include border(var(--d-lc5));
+            @include flexBox();
+            flex-direction: column;
+            padding: 4.375rem 0;
+            position: relative;
+            overflow:hidden;
+            &:not(.no-bg){
+                &::after {
+                    content: '';
+                    background-image: url(../img/main_img/img-simplify-bg.svg);
+                    background-repeat: no-repeat;
+                    background-position:center center;
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    width: 100%;
+                    height: 100%;
+                    display: inline-block;
+                }
+            }
+            .this-week {
+                text-align: center;
+                .this-week-round {
+                    .round-num {
+                        @include g-7(2.25rem, 2.25rem);
+                        .round-txt {
+                            @include g-5(2.25rem, 2.25rem);
+                        }
+                    }
+                    
+                }
+                .today-date {
+                    margin-top: 0.875rem;
+                    margin-bottom:22px;
+                    @include g-5(1.125rem, 1.875rem);
+                }
+            }
+            .time-box {
+                width: 460px;
+                padding: 2.375rem 0;
+                background-color: var(--d-bg1);
+                border-radius: 1.25rem;
+                @include flexBox();
+                flex-direction: column;
+                margin-top: 30px;
+                .time-txt {
+                    @include g-5(0.9375rem, 1.5rem);
+                    color: var(--d-fc3);
+                }
+                .real-time {
+                    @include flexBox();
+                    @include g-7(3.75rem, 4.75rem);
+
+                }
+                .time-info {
+                    background-image: url(../img/main_img/img-simplify-tri.svg);
+                    background-repeat: no-repeat;
+                    background-position: left 4px center;
+                    padding-left: 28px;
+                    color: var(--d-fc1);
+                    @include g-5(1.125rem, 1.875rem);
+                    margin-top: 1.5rem;
+                    .boardcast {
+                        color: var(--d-fc2);
+                    }
+                }
+            }
+            .result-ballWrapper {
+                .view-winner {
+                    width:586px;
+                    padding:24px 12px 26px;
+                    border-radius:8px;
+                    &.bg-gray {background-color:#F8F9FA;}
+                    & + .result-ballBox {border-top:0;margin-top:14px;}
+                    .desc-wrap {
+                        @include flexBox(center,center);
+                        flex-direction:column;
+                        row-gap:5px;
+                        .txt-price {
+                            span { @include g-7(32px, 32px);}
+                            @include g-5(32px, 32px);
+                            color:var(--d-fc1);
+                        }
+                        .txt-rank, .txt-total {
+                            @include g-5(15px, 24px);
+                            color:var(--d-fc3);
+                        } 
+                    }
+                }
+                .result-ballBox {
+                    border-top:1px solid #E4E6EA;
+                    margin-top:74px;
+                    padding-top:30px;
+                    column-gap:18px;
+                    .result-ball {
+                        width:60px;height:60px;
+                        font-size:24px;line-height:24px;
+                    }
+                }
+            }
+        }
+
+        .table-wrap {
+            .title-wrap{
+                margin-bottom:24px;
+                .txt-title {@include g-7(28px, 32px);color:var(--d-fc1);}
+            }
+            .table-content .line-table {
+                .col-price .tbl-txt {text-align:right;}
+                .col3 {
+                    .col-desc .tbl-txt, .col-address .tbl-txt {text-align:left;}
+                }
+
+                .col5 .thead, .col5 .tbody {
+                    column-gap:25px;
+                    grid-template-columns:10% auto 12% 27% 18%;
+                }
+                .col3 .thead, .col3 .tbody {
+                    column-gap:25px;
+                    grid-template-columns:10% 25% auto;
+                }
+            }
+        }
+    }
+}
+// ========= 간소화페이지 end =========
+
+
+// 반응형 레이아웃
+// 1. pc : 1920px~1240px
+// 2. 태블릿 : 1240px~760px
+// :이때부터 사이즈는 최대한 절대값으로 가지고 감
+// 3. 폴드류 : 760px~576px
+// 4. 모바일 : 576px
+// 2. pc : 1440px
+@media (max-width: 1440px) {
+    section {
+        width: 100%;
+        .center-wrap {
+            max-width: 90%;
+            margin: 0 auto 7.5rem;
+            &.d-instant-wrap {
+                margin-bottom: 0;
+            }
+            &.d-intrvw-wrap {
+                margin-bottom: 0px;
+            }
+        }
+    }
+    // =========== 인쇄복권 1등 당첨자 인터뷰 start =========== 
+    .intrvw-boxWrap {
+        max-width: 90%;
+        margin: 0 auto 7.5rem;
+    }
+    // =========== 인쇄복권 1등 당첨자 인터뷰 end=========== 
+
+    // ========= 즉석식 복권 start =========
+    .instant-pcWrap {
+        max-width: calc(90% + 3.75rem);
+        // 스와이퍼에서 좌우 1.5rem 패딩된 값 포함
+        margin: 0 auto;
+        .instant-box-pc {
+            .swiper {
+                padding: 0 1.5rem;
+                &.offLine-store {
+                    // 즉석식 판매점 스와이퍼 버튼
+                    .btn-offline-store {
+                        position: absolute;
+                        top: 58%;
+                        transform: translateY(-50%);
+                        // z-index: 1200;
+                        &.swiper-button-next {
+
+                            &::after {
+                                background-size: contain;
+                                width: 2.75rem;
+                                height: 2.75rem;
+                                left: -8px;
+
+                            }
+                        }
+                        &.swiper-button-prev {
+                            &::after {
+                                background-size: contain;
+                                width: 2.75rem;
+                                height: 2.75rem;
+
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .instant-box {
+        max-width: 90%;
+        margin: 0 auto 7.5rem;
+        .instant-tabWrap {
+            .offLine-store {
+                display: none;
+            }
+            .onLine-store {
+                margin-top: 1.875rem;
+                @include gridBox(4);
+                column-gap: 1.875rem;
+                .lottery-box {
+                    border-radius: 1.25rem;
+                    @include border(var(--d-lc5));
+                    padding: 1.5rem 1.875rem 1.25rem;
+                    @include hoverTrans;
+                    &:hover {
+                        @include border(var(--d-primary1));
+                        @include boxShadow;
+                    }
+                    .box-head {
+                        @include flexBox(between, center);
+                        .lottery-name {
+                            @include g-5(1.125rem, 1.875rem);
+                        }
+                        .round-num {
+                            width: 3rem;
+                            height: 3rem;
+                            border-radius: 50%;
+                            @include border(var(--d-lc3));
+                            @include flexBox();
+                            @include pre-4(0.9375rem, 1.25rem);
+                        }
+                    }
+                    .box-img {
+                        margin-top: 0.25rem;
+                        border-radius: 0.625rem;
+                        overflow: hidden;
+                        img {
+                            object-fit: cover;
+                            width: 100%;
+                        }
+                    }
+                    .box-tail {
+                        margin-top: 0.9375rem;
+                        padding-bottom: 1.25rem;
+                        border-bottom: 1px solid var(--d-lc1);
+                        .box-tail-row {
+                            &:not(:last-child) {
+                                margin-bottom: 0.5rem;
+                            }
+                            @include flexBox(between, center);
+                            .tail-tit {
+                                @include g-5(1rem, 1.5rem);
+                                color: var(--d-fc3);
+                            }
+                            .tail-txt {
+                                @include g-5(1rem, 1.5rem);
+                            }
+                        }
+                    }
+                    .box-btnWrap {
+                        margin-top: 0.875rem;
+                        @include flexBox();
+                        column-gap: 0.5rem;
+                        @media screen and (max-width:1440px) {
+                            flex-direction: column;
+                            row-gap:0.5rem;
+                            button {min-width:100%}
+                        }
+                        // .btn-pill01 {
+                        //     @include btnPill-01();
+                        //     @include pre-4(0.9375rem, 1.5rem);
+                        //     padding: 0.625rem;
+                        //     @include hoverTrans;
+                        //     &:hover {
+                        //         border: 1px solid var(--d-fc1);
+                        //     }
+                        // }
+                        // .btn-pill02 {
+                        //     @include btnPill-02();
+                        //     padding: 0.625rem 26px 0.625rem 0.625rem;
+                        //     background-position: left 60px center;
+                        //     @include pre-4(0.9375rem, 1.5rem);
+                        //     // padding: 0.625rem 1.5rem;
+                        //     @include hoverTrans;
+                        //     &:hover {
+                        //         border: 1px solid var(--d-fc1);
+                        //     }
+                        // }
+                    }                   
+                }
+            }
+        }
+    }
+    // ========= 즉석식 복권 end =========
+
+    // ========= 간소화페이지 start =========
+    .d-simplify-cont {
+        .center-wrap {
+            max-width: calc(100% - 32px);
+        }
+    }
+}
+
+// 3. pc : 1240px
+@media screen and (max-width: 1240px) {
+    // 공통 영역 + 가운데 정렬 + 서브타이틀
+    .main-sub-view {
+        display: block;
+        @include pre-4(3.659vw, 4.878vw);
+        color: var(--d-fc9);
+    }
+    section {
+        width: 100%;
+        .center-wrap {
+            width: 100%;
+            max-width: unset;
+            padding: 1.875rem;
+            margin: 0 auto 3.75rem;
+            &.d-instant-wrap {
+                padding-bottom: 0;
+                margin-bottom: 0px;
+                .tit-wrap {
+                    margin-bottom: 0px;
+                }
+            }
+            &.d-lottery-wrap {
+                padding-right:0;
+                margin-bottom: 0px;
+                .tit-wrap {padding-right:16px;}
+            }
+            .tit-wrap {
+                @include flexBox(between, center);
+                margin-bottom: 1.75rem;
+                .main-sub-title {
+                    color: var(--d-fc1);
+                    font-size: 4.2vw;
+                    line-height: 5.5vw;
+                }
+            }
+        }
+    }
+    // ========= 바로구매 start =========
+    .d-buyDirect {
+        display: block;
+        width: 100%;
+        height:min-content;
+        padding: 1rem;
+        margin: 0 auto;
+        
+        .d-buyDirect-wrap {
+            @include flexBox(between, end);
+            .buyDirect-ul {
+                @include flexBox(start, center);
+                flex-wrap:wrap;
+                column-gap: 6px;
+                row-gap: 8px;
+                flex-wrap: wrap;
+                width: calc(100% - 2rem);
+                height: 32px;
+                overflow: hidden;
+                transition:height 0.2s ease-in;
+                .buyDirect-tit {
+                    @include g-5(1rem, 1.5rem);
+                    margin-right: 0.25rem;
+                    color: var(--d-primary1);
+                }
+                .buyDirect-li {
+                    .btn-go-buy {
+                        padding: 8px 12px;
+                        background-color: var(--d-bg1);
+                        color: var(--d-fc3);
+                        @include g-5(0.9375rem, 1.25rem);
+                        border-radius: 2.5rem;
+                    }
+                }
+            }
+            .btn-viewMore {
+                background-image: url(../img/main_icon/icon-main-btn-open.svg);
+                background-repeat: no-repeat;
+                background-position: right bottom;
+                width: 33px;
+                height: 33px;
+                position: relative;
+                border-radius: 50%;
+                @include boxShadow();
+                transition:transform 0.188s ease;
+                &::before {
+                    content: '';
+                    display: block;
+                    width: 90%;
+                    height: 90%;
+                    position: absolute;
+                    top: 2px;
+                    left: 2px;
+                    box-shadow:0px 6px 20px rgba(0, 0, 0, 8%);
+                    border-radius:50%;
+                }
+                &.active {transform:rotate(180deg);}
+            }
+            
+        }
+    }
+    // ========= 바로구매 end =========
+
+    // ========= 추첨식 복권 start =========
+    .d-lottery {
+        padding: 5rem 0;
+        margin-bottom:30px;
+    }
+    .lottery-box-wrap {
+        @include gridBox(6);
+        grid-template-rows: auto;
+        column-gap: 0.5rem;
+        row-gap: 0.5rem;
+        width:100%;
+        overflow-x: auto;
+        .lottery-box-text {
+            display: none;
+        }
+        .lottery-box {
+            width: 272px;
+            min-height:min-content;
+            height:360px;
+            max-height:360px;
+            padding:16px 10px;
+            justify-content:flex-end;
+            &.pt-30 {padding:0;padding-top:10px;}
+            &:not(.pt-30) {justify-content:flex-end;}
+            figure:first-child:not(.main-tooltip) {height:30px;}
+            .btn-mainRecWrap .btn-rec01 {
+                min-width:min-content;
+                padding:11px;font-size:12px;line-height:16px;
+            }
+            .lt-ball:not(.plus), .wf-ball, .lottery-ball:not(.plus){
+                width:30px !important;
+                height:30px !important;
+            }
+            .swiper {
+                width:100%;
+                .btn-mainRecWrap {
+                    column-gap: 8px;
+                    margin-top:8px;
+                    max-width:100%;
+                    .btn-rec01 {flex:1;}
+                }
+                .wf-ball {font-size:12px !important;line-height:20px !important;}
+                &.lt645 {
+                    .btn-mainRecWrap {margin-top:20px;}
+                    .swiper-wrapper {
+                        .lt645-inbox {
+                            .lt645-head {
+                                padding:20px 0 9px;
+                                .lt645-round {
+                                    font-size:14px;line-height: 20px;
+                                }
+                                .lt645-date {
+                                    font-size:12px;line-height:18px;
+                                }
+                            }
+                            .lt645-numBox{
+                                padding:20px 0;
+                                height:max-content;
+                                .lt645-list {
+                                    grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr 20px 1fr;
+                                    column-gap:2px;
+                                }
+                            }
+                            .lt645-winningInfo {
+                                .info-winning-num {
+                                    @include flexBox(center, center);
+                                    margin-top:3px;
+                                    .info-winning-money {
+                                        font-size:18px;line-height:28px;
+                                        margin-top: 0;
+                                        margin-right: 0;
+                                    }
+                                    .info-won {
+                                        font-size:18px;line-height:28px;
+                                        margin-right: 0;
+                                    }
+                                    .info-unit {
+                                        margin-top:0;
+                                        font-size:12px;line-height:16px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                &.wf720 {
+                    .swiper-wrapper {
+                        .wf720-inbox {
+                            .wf720-head {
+                                padding:14px 0 9px;
+                                .wf720-round {
+                                    font-size:14px;line-height: 20px;
+                                }
+                                .wf720-date {
+                                    font-size:12px;line-height:18px;
+                                }
+                            }
+                            .wf720-numBox {
+                                padding:10px 0;
+                                height:max-content;
+                                row-gap:4px;
+                                .wf720-list {
+                                    margin-top:0;
+                                    flex-direction:column;
+                                    justify-content:center;align-items:flex-start;
+                                    .wf720-tit {
+                                        @include g-5(13px,16px);
+                                    }
+                                    .wf720-num-list {
+                                        @include flexBox(end, center);
+                                        column-gap: 2px;
+                                        .wf-ball {
+                                            @include g-7(1.125rem, 1.75rem);
+                                            width: 2.083vw;
+                                            height: 2.083vw;
+                                            @media screen and (max-width:1440px) {
+                                                width:2.4vw;
+                                                height:2.4vw;
+                                            }
+                                        }
+                                        .num-jo {
+                                            margin-right:5px;font-size:12px;line-height:16px;
+                                        }
+                                    }
+                                }
+                            }
+                            .wf720-winningInfo {
+                                .info-winning-num {
+                                    flex-direction: row;
+                                    align-items: center;
+                                    .info-month {
+                                        @include g-5(16px, 27px);
+                                        margin-right: 0;
+                                    }
+                                    .info-winning-money {
+                                        @include pre-7(18px, 30px);
+                                        margin-top: 0;
+                                        margin-right: 0;
+                                    }
+                                    .info-year {
+                                        @include pre-7(18px, 30px);
+                                        margin-top: 0;
+                                        margin-right: 0;
+                                    }
+                                    .info-won {
+                                        @include g-5(16px, 27px);
+                                    }
+                                    .info-unit {
+                                        @include pre-7(18px, 30px);
+                                    }
+                                    figure.info-unit {
+                                        width:16px;height:16px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                .swiper-button-next,
+                .swiper-button-prev {
+                    top:35px !important;
+                    width:30px !important;
+                    height:30px !important;
+                    &::after {
+                        content: '';
+                        display: inline-block;
+                        width: 30px;
+                        height: 30px;
+                        background-size: calc(100% - 2px);
+                    }
+                }
+            }
+
+            .lottery-boxWrap{
+                .lottery-wrapper {
+                    .lottery-inbox {
+                        .lottery-head{
+                            padding:12px 0 9px;
+                            .head-wrap {
+                                .head-round {
+                                    font-size: 14px;
+                                    line-height: 18px;
+                                }
+                                .main-tooltip {width:16px;height:16px;}
+                            }
+                        }
+                        .lottery-numBox {
+                            height:max-content;padding:10px 0;
+                            .numBox-list {
+                                grid-template-columns:1fr 1fr 1fr 1fr 1fr 20px 1fr;
+                                column-gap:2px;
+                                align-items:center;
+                                &.view-all-box {
+                                    width:100%;
+                                    padding-left:5px;
+                                    grid-template-columns: 30px 30px 30px 30px 30px 30px;
+                                    column-gap: 2px;
+                                    .btn-viewAll {
+                                        top:-3px;right:5px;
+                                    }
+                                }
+                                .lottery-ball {font-size:13px;line-height:20px;}
+                                .lottery-ball.plus {margin-top:0;}
+                            }
+                        }
+                        .lottery-winningInfo {
+                            margin-bottom:8px;
+                            .info-winning-num {
+                                align-items:flex-end;
+                                .info-winning-money, .info-won {
+                                    margin:0;
+                                    @include g-7(18px, 30px);
+                                }
+                            }
+                        }
+                        .lottery-tail {
+                            padding:10px 10px 16px;
+                            .realtime-txt {margin-bottom:6px;}
+                            .realtime-money {
+                                margin-bottom:0;
+                                .realtime-num,.realtime-won {@include g-7(18px, 30px);margin-right:0;margin-top:0;}
+                            }
+                            .btn-mainRecWrap {margin-top:10px;}
+                        }
+                    }
+                }
+            } 
+        }
+
+    }
+    // ========= 추첨식 복권 end =========
+
+    // ========= 판매점 검색 start =========
+    .storeScrh-tit {
+        .storeInfo-wrap {
+            left:22vw;
+        }
+    }
+    .storeScrh-box .storeScrh-inbox02 {
+        padding-left:6.452vw;
+    }
+    .storeScrh-box .storeSrch-item .storeScrh-item-head {
+        font-size:1.613vw;
+        line-height:2.581vw;
+    }
+
+    // ========= 즉석식 복권 start =========
+    .instant-pcWrap {
+        display: none;
+    }
+    .instant-box-ul {
+        margin-top: 1.875rem;
+        display: flex;
+        width: 100%;
+        max-width: unset;
+        padding: 0 16px;
+        column-gap: 1.875rem;
+        border-bottom: 1px solid var(--d-lc7);
+        .instant-box-li {
+            flex: 1;
+            text-align: center;
+            @include g-5(1.125rem, 1.5rem);
+            padding-bottom: 0.625rem;
+            &.tagTab {
+                border-bottom: 2px solid var(--d-primary1);
+                color: var(--d-primary1);
+            }
+        }
+    }
+
+    .instant-box {
+        width: 100%;
+        max-width: unset;
+        padding: 16px;
+        margin: 0 auto 3.75rem;
+        .instant-tabWrap {
+            display: none;
+            &.tagTab {
+                display: block;
+            }
+            &.h-100 {
+                .offLine-store {
+                    height: fit-content;
+                    overflow: unset;
+                }
+                .onLine-store {
+                    height: fit-content;
+                    overflow: unset;
+                }
+                .view-instant {
+                    display: none;
+                }
+            }
+            .offLine-store {
+                @include gridBox(2);
+                gap:6px;
+                height: 39rem;
+                overflow: hidden;
+                .lottery-box {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content:flex-end;
+                    padding-bottom: 4px;
+                    border-radius: 14px;
+                    padding: 12px 0px 4px;
+                    .box-head {
+                        padding-left:12px;
+                        padding-right:12px;
+                        .lottery-name {
+                            font-size:14px;line-height:20px;
+                        }
+                        .round-num {
+                            width: 32px;
+                            height: 32px;
+                            font-size:12px;line-height:14px;
+                        }
+                    }
+                    .box-img {
+                        margin:8px 10px 0;
+                        border-radius: 6px;
+                        overflow: hidden;
+                        img {
+                            object-fit: cover;
+                            width: 100%;
+                        }
+                    }
+                    .box-tail {
+                        margin-top:8px;
+                        padding:0 12px 12px;
+                        .box-tail-row {
+                            &:not(:last-child) {
+                                margin-bottom: 0.5rem;
+                            }
+                            @include flexBox(between, center);
+                            .tail-tit,.tail-txt {
+                                font-size:12px;line-height:14px;
+                                letter-spacing:-0.3px;
+                            }
+                        }
+                    }
+                    .box-btnWrap {
+                        justify-content: space-between;
+                        column-gap: 0;
+                        margin-top:0;
+                        > button {
+                            width:100%;
+                            min-width:100%;
+                            border:none;
+                        }
+                        &:has(.btn-pill02) {
+                            > button {
+                                width:50%;
+                                min-width:100%;
+                            }
+                        }
+                    }                 
+                }
+            }
+            .onLine-store {
+                margin-top: 1.875rem;
+                @include gridBox(2);
+                column-gap: 1.875rem;
+                row-gap: 1.875rem;
+                height: 39rem;
+                overflow: hidden;
+                .lottery-box {
+                    border-radius: 1.25rem;
+                    @include border(var(--d-lc5));
+                    padding: 1.5rem 1.875rem 1.25rem;
+                    padding-bottom:0;
+                    @include hoverTrans;
+                    &:hover {
+                        @include border(var(--d-primary1));
+                        @include boxShadow;
+                    }
+                    .box-head {
+                        @include flexBox(between, center);
+                        .lottery-name {
+                            @include g-5(1.125rem, 1.875rem);
+                        }
+                        .round-num {
+                            width: 3rem;
+                            height: 3rem;
+                            border-radius: 50%;
+                            @include border(var(--d-lc3));
+                            @include flexBox();
+                            @include pre-4(0.9375rem, 1.25rem);
+                        }
+                    }
+                    .box-img {
+                        margin-top: 0.25rem;
+                        border-radius: 0.625rem;
+                        overflow: hidden;
+                        img {
+                            object-fit: cover;
+                            width: 100%;
+                        }
+                    }
+                    .box-tail {
+                        margin-top: 0.9375rem;
+                        padding-bottom: 1.25rem;
+                        border-bottom: 1px solid var(--d-lc1);
+                        .box-tail-row {
+                            &:not(:last-child) {
+                                margin-bottom: 0.5rem;
+                            }
+                            @include flexBox(between, center);
+                            .tail-tit {
+                                @include g-5(1rem, 1.5rem);
+                                color: var(--d-fc3);
+                            }
+                            .tail-txt {
+                                @include g-5(1rem, 1.5rem);
+                            }
+                        }
+                    }
+                    .box-btnWrap {
+                        margin-top: 0.875rem;
+                        @include flexBox();
+                        column-gap: 0.5rem;
+                        .btn-pill01 {
+                            @include btnPill-01();
+                            @include pre-4(0.9375rem, 1.5rem);
+                            padding: 0.625rem 1.25rem;
+                            @include hoverTrans;
+                            &:hover {
+                                border: 1px solid var(--d-fc1);
+                            }
+                        }
+                        .btn-pill02 {
+                            @include btnPill-02();
+                            @include pre-4(0.9375rem, 1.5rem);
+                            // padding: 0.625rem 1.5rem;
+                            @include hoverTrans;
+                            &:hover {
+                                border: 1px solid var(--d-fc1);
+                            }
+                        }
+                    }                   
+                }
+            }
+            .view-instant {
+                @include flexBox();
+                @include border(var(--d-lc3));
+                border-radius: 0.625rem;
+                padding: 0.5rem 0;
+                position: relative;
+                .view-instant-txt {
+                    @include pre-4(1rem, 1.25rem);
+                }
+                figure {
+                    margin: 0 0 0;
+                    @include flexBox();
+                }
+                &::before {
+                    content: '';
+                    display: block;
+                    background-image: url(../img/main_img/img-btn-instantBg.svg);
+                    background-repeat: repeat-x;
+                    // background-position: left 0 top;
+                    // background-size: fit-contents 49px;
+                    width: 100%;
+                    height: 49px;
+                    position: absolute;
+                    left: 0;
+                    top: -50px;
+                }
+            }
+        }
+    }
+    // ========= 즉석식 복권 end =========
+
+    .d-winner {
+        &.mt-240 {
+            margin-top: 50px;
+        }
+    }
+    .winner-box {
+        border-radius: 14px;
+        padding: 12px 14px;
+        position: relative;
+        border:1px solid var(--d-fc6);
+        background-color: var(--d-bg2);
+        &::before {
+            content: '';
+            display: inline-block;
+            background-image: url(../img/main_img/img-winnerShort.svg);
+            background-repeat: no-repeat;
+            background-size: contain;
+            position: absolute;
+            top: calc(-5rem - 1.5px);
+            right: 30px;
+            width: 5rem;
+            height: 5rem;
+        }
+        .swiper {
+            &.winnerShort {
+                width: 100%;
+                height: 9.5rem;
+                .inshort-item {
+                    // margin-bottom: 0 !important;
+                    display: grid;
+                    grid-template-columns: repeat(1, 1fr);
+                    grid-template-rows: max-content;
+                    .game-name {
+                        @include flexBox(center, center);
+                        width: fit-content;
+                        padding: 0.5rem 0.875rem;
+                        @include pre-4(0.9875rem, 1.5rem);
+                        color: var(--d-primary1);
+                        border-radius: 2.5rem;
+                        background-color: var(--d-second13);
+                        margin-right: 0;
+                        margin-bottom: 0.625rem;
+                    }
+                    .game-money {
+                        @include flexBox(start, center);
+                        @include g-5(0.875rem, 1.25rem);
+                        margin-bottom: 0.625rem;
+                        .money-tit {
+                            @include pre-4(1rem, 1.25rem);
+                            color: var(--d-fc3);
+                            transform: translateY(-1px);
+                        }
+                    }
+                    .winner-inshort {
+                        margin-bottom: 1.125rem;
+                        padding-top: 3px;
+                        @include g-5(1rem, 2rem);
+                    }
+                    .mem-info {
+                        @include flexBox(end, center);
+                        column-gap: 1.875rem;
+                        @include pre-4(0.9875rem, 1.5rem);
+                        color: var(--d-fc3);
+                    }
+                }
+            }
+        }
+    }
+    // ========= 당첨 소감 한마디 end =========
+
+    // =========== 인쇄복권 1등 당첨자 인터뷰 start =========== 
+    .intrvw-boxWrap {
+        width: 100%;
+        max-width: unset;
+        padding: 0;
+        margin: 0 0 2rem;
+        .intrvw-box {
+            position: relative;
+            background-color: var(--d-second1);
+            .intrvw-inbox {
+                background-color: transparent;
+                border-radius: 0;
+                padding:16px 16px 66px;
+                background-image: url(../img/main_img/img-intrvw-bg.svg);
+                background-position: left 7px bottom;
+                display: grid;
+                grid-template-columns: repeat(4, 157px);
+                grid-template-rows: max-content;
+                column-gap: 6px;
+                width: 100%;
+                overflow-x: auto;
+                .intrvw-item {
+                    padding: 1.25rem;
+                    border-radius: 1.25rem;
+                    background-color: var(--d-bg2);
+                    .game-name {
+                        font-size:12px;line-height:16px;
+                        margin-bottom: 12px;
+                    }
+                    .game-money {
+                        font-size:12px;line-height:16px;
+                        margin-top: 0;
+                    }
+                    .intrvw-sub {
+                        margin-top:10px;
+                        * {
+                            font-size:13px !important;line-height:18px !important;
+                        }
+                    }
+                    .intrvw-date {
+                        font-size:12px;line-height:16px;
+                        margin-top: 18px;
+                    }
+                    &:nth-child(2) {
+                        position: relative;
+                        &::before {
+                            content: '';
+                            display: none;
+                            background-image: unset;
+                            background-repeat: unset;
+                            background-position: unset;
+                            position: unset;
+                        }
+                    }
+                }
+            }
+            .intrvw-btn {
+                background-image: unset;
+                background-repeat: unset;
+                background-size: unset;
+                position: absolute;
+                bottom: 0.125rem;
+                right: 1.125rem;
+                .btn-mainGo {
+                    position: sticky;
+                    bottom: 0px;
+                    right: 0;
+                    @include g-5(0.9375rem, 1.125rem);
+                    padding: 1rem 2.5rem 1.5rem 2rem;
+                    background-image: url(../img/main_icon/icon-btnBg.svg);
+                    background-repeat: no-repeat;
+                    background-position: right 0 top 5px;
+                    background-size: 2rem 2rem;
+                }
+            }
+        
+        }
+    }
+    // =========== 인쇄복권 1등 당첨자 인터뷰 end=========== 
+    // ========= 건전한 복권문화 영역 start =========
+    .cltre-box {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap:6px;
+        .cltre-item {
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 1.25rem;
+            border: 1px solid var(--d-lc5);
+            box-shadow: unset;
+            @include flexBox(between, start);
+            flex-direction: column;
+            .cltre-item-txt {
+                .cltre-item-title {
+                    font-size:13px;line-height:18px;
+                    margin-bottom:6px;
+                    .mo-br {
+                        display: block;
+                    }
+                }
+                .cltre-item-detail {
+                    display: none;
+                    @include g-5(0.9375rem, 1.5rem);
+                    margin-bottom: 1.5rem;
+                }
+                .circle-btn-right {
+                    display: none;
+                }
+            }
+            .cltre-item-img {
+                width:46px;height:46px;margin-left:auto;
+                padding-left:0;overflow:hidden;     
+                .cltre-imgWrap,.cltre-imgWrap img  {
+                    width:100%;height:100%;
+                }
+            }
+        }
+    }
+    // ========= 건전한 복권문화 영역 end= ========   
+    
+    // ========= 고객센터 start =========
+    .cstmer-box {
+        display: grid;
+        @include gridBox(1);
+        column-gap: 1.875rem;
+        &.mo-cstmer {
+            display: block;
+        }
+        .cstmer-inbox01 {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap:16px;
+            margin-bottom:25px;
+            .cstmerBox-item01 {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: 1fr 1fr;
+                gap:6px;
+                .boxItem-detail {
+                    padding:16px 14px 16px 18px;
+                    @include flexBox(between, center);
+                    border-radius: 1.125rem;
+                    border: 1px solid var(--d-lc5);
+                    box-shadow: unset;
+                    .boxItem-txt {
+                        font-size:13px;line-height:18px;
+                        padding-bottom:0;
+                        .mo-clean-br {
+                            display: block;
+                        }
+                    }
+                }
+            }
+            .cstmerBox-item02 {
+                .d-sns-inbox {
+                    padding:18px 16px 16px;
+                    border-radius: 1.125rem;
+                    border: 1px solid var(--d-lc5);
+                    background-color: var(--d-bg4);
+                    .boxItem-sns {
+                        // @include flexBox(between, center);
+                        margin-bottom: 13px;                  
+                        .boxSns-txt {
+                            color: var(--d-fc3);
+                            font-size:13px;line-height:18px;
+                        }
+                        .boxSns-icon {
+                            display: flex;
+                            height: max-content;
+                            column-gap: 6px;
+                            .boxSns-a {
+                                display:block;
+                                width:24px;height:24px;
+                                figure, img {width:100%;height:100%} 
+                            }
+                        }
+                        
+                    }
+                    .boxItem-video {
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 1.25rem;
+                        overflow: hidden;
+                        background-color: var(--d-dc-y);
+                    }
+                }
+            }
+            .cstmerBox-item03 {
+                padding:18px 16px;
+                .d-clean-a {
+                    text-decoration: none;
+                    color: var(--d-bg2);
+                    .d-clean-inbox {
+                        background-image: url(../img/main_img/img-MO-clean-bg.svg);
+                        background-repeat: no-repeat;
+                        background-position: right 1.125rem center;
+                        background-size: auto;
+                        .d-clean-title {
+                            display: none
+                        }
+                        .d-clean-txt {
+                            font-size:14px;line-height:20px;
+                            margin-bottom: 22px;
+                            .pc-clean-br {
+                                display: none;
+                            }
+                        }
+                        .d-clean-info {
+                            font-size:11px;line-height:15px;margin-bottom:4px;
+                        }
+                        .d-clean-tel {
+                            font-weight:500;font-size:16px;line-height:22px;
+                        }
+                    }
+                }
+            }
+        }
+        .cstmer-inbox02 {
+            display: block;
+            grid-template-columns: unset;
+            grid-template-rows: unset;
+            column-gap: 0;
+            .cstmer-board {
+                display: none;
+                &.tabTag {
+                    display: block;
+                }
+                padding: 0;
+                border-radius:0;
+                border: unset;
+                // overflow: hidden;
+                .cstmer-board-title {
+                    display: none;
+                }
+                .cstmer-board-content {
+                    .board-content-ul {
+                        display: block;
+                        row-gap: 1.25rem;                       
+                        .board-content-li {
+                            display: block;
+                            column-gap: 0;
+                            width: 100%;
+                            &:not(:last-child) {
+                                margin-bottom: 1.25rem;
+                            }
+                            .board-sbjct {
+                                color: var(--d-fc1);
+                                font-size:13px;line-height:18px;
+                            }
+                            .board-date {
+                                display: block;
+                                margin-top: 0.25rem;
+                                @include pre-4(0.875rem, 1rem);
+                                color: var(--d-fc4);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .cstmer-tab-ul {
+            // width: 100%;
+            display: block;
+            @include flexBox(between, center);
+            border-bottom: 1px solid var(--d-lc7);
+            margin-bottom: 1rem;
+            .cstmer-tab-liWrap {
+                @include flexBox(start, center);
+                column-gap: 1.75rem;
+                .cstmer-tab-li {
+                    @include g-5(1.125rem, 1.5rem);
+                    padding-bottom: 0.625rem;
+                    &.tabTag {
+                        color: var(--d-primary1);
+                        border-bottom: 2px solid var(--d-primary1); 
+                    }
+                }
+            }
+            .cstmer-go {
+                @include pre-4(0.9375rem, 1.125rem);
+                padding-bottom: 0.625rem;
+                color: var(--d-fc9);
+            }
+        }
+    }
+    // ========= 고객센터 end=========
+
+    // 팝업관련
+    .pop-body {
+        .main-pop-tit {
+            @include g-5(15px, 24px);
+            margin-bottom: 12px;
+            &:not(:first-child) {
+                margin-top: 30px;
+            }
+        }
+        .offLine-store, .onLine-store {
+            @include gridBox(2);
+            gap:6px;
+            overflow: hidden;
+            .lottery-box {
+                @include border(var(--d-lc5));
+                padding-bottom: 4px;
+                border-radius: 14px;
+                padding: 12px 0px 4px;
+                overflow:hidden;
+                .box-head {
+                    @include flexBox(between, center);
+                    padding-left:12px;
+                    padding-right:12px;
+                    .lottery-name {
+                        @include g-5(13px,18px);
+                    }
+                    .round-num {
+                        width: 32px;
+                        height: 32px;
+                        border-radius: 50%;
+                        @include border(var(--d-lc3));
+                        @include flexBox();
+                        @include pre-4(12px,14px);
+                    }
+                }
+                .box-img {
+                    margin:8px 10px 0;
+                    border-radius: 6px;
+                    overflow: hidden;
+                    img {
+                        object-fit: cover;
+                        width: 100%;
+                    }
+                }
+                .box-tail {
+                    margin-top:8px;
+                    padding:0 12px 12px;
+                    border-bottom: 1px solid var(--d-lc1);
+                    .box-tail-row {
+                        &:not(:last-child) {
+                            margin-bottom: 0.5rem;
+                        }
+                        @include flexBox(between, center);
+                        .tail-tit,.tail-txt {
+                            font-size:12px;line-height:14px;
+                            letter-spacing:-0.3px;
+                        }
+                    }
+                }
+                .box-btnWrap {
+                    margin-top: 0px;
+                    @include flexBox(between, center);
+                    column-gap: 0;
+                    > button {
+                        width:100%;
+                        min-width:100%;
+                        border:none;
+                        border-radius:0;
+                        font-size:11px;line-height:14px;
+                        letter-spacing:-0.7px;
+                    }
+                    &:has(.btn-pill02) {
+                        > button {
+                            &.btn-pill02 {
+                                width:40%;min-width:40%;
+                                margin:0 auto;
+                                border-left:0;
+                            }
+                            width:59%;
+                            min-width:59%;
+                        }
+                    }
+                }                   
+            }
+        }
+
+        //추첨식 전체보기 팝업
+        .lottery-box-wrap {
+            @include gridBox(1);
+            max-width: 328px;
+            margin: 0 auto;
+            .lottery-box {
+                width: 100%;
+                height: max-content;
+                max-height: 360px;
+            }
+        }
+    }
+}
+
+
+// 3. 태블릿 : 760px
+@media screen and (max-width: 760px) {
+    // ========= 추첨식 복권 start =========
+    .d-lottery {
+        padding: 1rem 0; 
+    }
+    // ========= 판매점 검색 start =========
+    .storeScrh-tit {
+        position: relative;
+        .storeInfo-wrap {
+            display: none;
+        }
+    }
+    .storeScrh-box {
+        border-radius: 1.125rem;
+        border: 1px solid var(--d-lc5);
+        padding: 1rem 1.5rem;
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        grid-template-rows: max-content;
+        row-gap: 0.625rem;
+        .storeScrh-inbox01 {
+            border-right:none;
+            padding-right: 0;
+            display: grid;
+            grid-template-columns:34px calc((100% - 62px) / 2) calc((100% - 62px) / 2);
+            grid-template-rows: max-content;
+            column-gap: 14px;
+            .storeScrh-item-head {padding-right:4px;}
+        }
+        .storeScrh-inbox02 {
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: 30px calc(100% - 47px);
+            grid-template-rows: max-content;
+            column-gap: 18px;
+        }
+        .storeSrch-item {
+            .storeScrh-item-head {
+                @include flexBox(start, center);
+                @include g-5(1rem, 1.125rem);
+            }
+            .main-select-box {
+                // overflow: hidden;
+                border-radius: 6.25rem;
+            }
+
+        }
+    }
+    // ========= 판매점 검색 end =========
+    // ========= 건전한 복권문화 영역 start =========
+    .cltre-box {
+        .cltre-item {
+            .cltre-item-img {
+                figure {
+                    img {
+                        width: 8rem;
+                    }
+                }
+            }
+        }
+    }
+    // ========= 건전한 복권문화 영역 end= ========
+
+
+    // ========= 간소화페이지 start =========
+    .d-simplify-cont {
+        .center-wrap {
+            max-width: calc(100% - 16px);
+            display:flex;flex-direction:column;
+            row-gap:30px;
+            padding-bottom:60px;
+            .simplify-box {
+                border-radius: 16px;
+                padding: 40px 0 50px;
+                &:not(.no-bg){
+                    &::after {
+                        content: '';
+                        display: inline-block;
+                        position: absolute;
+                        width: 150%;
+                        height: 100%;
+                        background-position:left 20px center;
+                        background-size:contain;
+                        pointer-events: none;
+                    }
+                }
+                .this-week {
+                    .this-week-round {
+                        .round-num {
+                            font-size:20px;line-height:32px;
+                            .round-txt {
+                                font-size:20px;line-height:32px;
+                            }
+                        }
+                    }
+                    .today-date {
+                        margin-top:6px;
+                        margin-bottom:12px;
+                        font-size:15px;line-height:20px;
+                    }
+                }
+                .time-box {
+                    width:calc(100% - 24px);
+                    padding: 20px 0;
+                    border-radius: 10px;
+                    margin-top: 18px;
+                    .time-txt {
+                        @include g-5(0.9375rem, 1.5rem);
+                        color: var(--d-fc3);
+                    }
+                    .real-time {
+                        font-size:26px;line-height:38px;
+                    }
+                    .time-info {
+                        background-size:12px 15px;
+                        background-position: left 0px;
+                        padding-left: 18px;
+                        margin-top: 18px;
+                        font-size:14px;line-height:18px;
+                    }
+                }
+                .result-ballWrapper {
+                    width:calc(100% - 24px);
+                    .view-winner {
+                        width:100%;
+                        padding:18px 12px 20px;
+                        & + .result-ballBox {border-top:0;margin-top:12px;}
+                        .desc-wrap {
+                            row-gap:5px;
+                            .txt-price {
+                                span { font-size:26px;line-height:38px;}
+                                font-size:26px;line-height:38px;
+                            }
+                            .txt-rank, .txt-total {font-size:14px;line-height:18px;} 
+                        }
+                    }
+                    .result-ballBox {
+                        margin-top:34px;
+                        padding-top:20px;
+                        column-gap:4px;
+                        .result-ball {
+                            width:10vw;height:10vw;
+                            font-size:4.167vw;line-height:5vw;
+                            & + figure {
+                                width:8.333vw;height:8.333vw;
+                                img {width:100%;height:100%;}
+                            }
+                        }
+                    }
+                }
+            }
+
+            .table-wrap {
+                .title-wrap{
+                    margin-bottom:8px;
+                    .txt-title {font-size:18px;line-height:30px;}
+                }
+                .table-content {
+                    width:100%;overflow-x:auto;
+                    margin-bottom: 0;
+                    .line-table {
+                        width:700px;
+                        .col5 .thead, .col5 .tbody {
+                            column-gap:20px;
+                            grid-template-columns:8% auto 12% 23% 20%;
+                        }
+                        .col3 .thead, .col3 .tbody {
+                            column-gap:18px;
+                            grid-template-columns:10% 30% auto;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// 4. 모바일 : 576px
+@media screen and (max-width: 576px) {
+    section {
+        // display: none;
+        width: 100%;
+        .center-wrap {
+            width: 100%;
+            max-width: unset;
+            padding: 1rem 16px 0;
+            margin: 0 auto 2rem;
+            &.d-instant-wrap {
+                margin-bottom: 0;
+            }
+            &.d-intrvw-wrap {
+                margin-bottom: 0px;
+            }
+            .tit-wrap {
+                @include flexBox(between, center);
+                margin-bottom: 1rem;
+                .main-sub-title {
+                    color: var(--d-fc1);
+                    font-size: 1.125rem; 
+                    line-height: 1.125rem; 
+                }
+            }
+        }
+    }
+    .main-sub-view {
+        @include pre-4(0.875rem, 1rem);
+        color: var(--d-fc9);
+    }
+
+}

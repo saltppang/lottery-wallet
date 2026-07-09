@@ -1,0 +1,832 @@
+@import '../base/mixin';
+
+// table-header : 상단표시
+.table-header {
+    @include flexBox(between, center);
+    margin-top: 3.75rem;
+    .tbl-info-dateWrap {
+        @include flexBox(start, center);
+        column-gap: 0.5rem;
+        .tbl-info-date {
+            @include g-5(1.25rem, 2.125rem);
+        }
+        .tbl-info-txt {
+            @include g-5(0.9375rem, 1.5rem);
+            color: var(--d-fc3);
+        }
+    }
+    .tbl-info-amountWrap {
+        @include flexBox(end, center);
+        column-gap: 1.5rem;
+        @include g-5(0.9375rem, 1.5rem);
+        color: var(--d-fc3);
+        .info-txt-amount {
+            .color-p {
+                color: var(--d-dc-p);
+            }
+            .color-b {
+                color: var(--d-dc-b);
+            }
+            .color-black {
+                color: var(--d-fc1);
+            }
+            .txt-colon {
+                display:none;
+            }
+            @media screen and (min-width:1024px) {
+                >span:first-of-type {display:inline-block;}
+                .txt-colon {
+                    display:inline-block;
+                    margin:0 0.208vw;
+                }
+            }
+        }
+    }
+    @media screen and (max-width:1240px) {
+        flex-direction:column;
+        justify-content:flex-start;
+        align-items:flex-start;
+        margin-top: 8.33vw;
+        border-bottom: 1px solid var(--d-fc3);
+        .tbl-info-dateWrap {
+            column-gap: 1.111vw;
+            padding-bottom:10px;
+            .tbl-info-date,.tbl-info-txt {
+                @include g-5(13px, 18px);
+            }
+            .tbl-info-txt {color: var(--d-fc4);}
+            & + .tbl-info-amountWrap {
+                border-top:1px solid var(--d-fc3);
+                justify-content:flex-start;
+                column-gap: 14.722vw;
+                width:100%;
+                padding:14px 11.4vw 14px 0;
+                @include g-5(11px, 14px);
+                .info-txt-amount {
+                    >span:first-of-type {display:block;}
+                }
+            }
+        }
+    }
+}
+// table-content
+.table-content {
+    margin-top: 1.25rem;
+    margin-bottom: 60px;
+    .color-blue {color:var(--d-dc-b) !important;}
+    .color-red {color:var(--d-draw-lt)}
+    .color-orange {color:var(--d-dc-p) !important;}
+    .color-g {color:var(--d-primary1) !important;}
+    .line-table {
+        width: 100%;
+        .thead {
+            @include g-5(1rem, 1.5rem);
+            border-top: 2px solid var(--d-fc1);
+            & + .tbody {
+                border-top: 1px solid var(--d-fc2);
+            }
+            word-break:keep-all;
+        }
+        .thead, .tbody {
+            display: grid;
+            align-items: center;
+            min-height: 4.5rem;
+            padding: 5px 1rem;
+            text-align: center;
+            box-sizing:border-box;
+            &.tbl02-li {
+                grid-template-columns: 5% 15% 9% 9% 9% auto 8% 6%;
+                column-gap: 1.875rem;
+            }
+            &.tbl03-li {
+                grid-template-columns: 5% 15% 9% 7% 9% auto 6%;
+                column-gap: 2.5rem;
+            }
+            &.tbl04-li { // p08-016, p08-016_2
+                grid-template-columns: repeat(5, 1fr);
+                column-gap: 2.25rem;
+                @include g-5(1.125rem, 1.875rem);
+            }
+        }
+        .tbody {
+            border-top: 1px solid var(--d-lc7);
+            &:last-of-type {border-bottom:1px solid var(--d-lc7);}
+            &.no-list {
+                @include flexBox();
+                color: var(--d-fc3);
+            }
+            @include pre-3(1rem, 1.5rem);
+            .tbl-td {
+                .tbl-txt {
+                    @include pre-3(1rem, 1.5rem);
+                    display: block;
+                    text-align: center;
+                }
+                &.txt-wrap {
+                    @include flexBox(center, center);
+                    column-gap:0.729vw;
+                }
+            }
+            &.tbl01-li {
+                .tbl01-in,
+                .tbl01-out {text-align:right;}
+            }
+            &.tbl02-li {
+                .tbl02-result {
+                    .tbl02-result-a {
+                        // 미확인
+                        &.unread {
+                            text-decoration: underline;
+                        }
+                        // 당첨
+                        &.winning {
+                            color: var(--d-dc-b);
+                        }
+                        // 낙점
+                        &.lose {
+                            color: var(--d-dc-pur);
+                        }
+                        // 미추첨
+                        &.notyet {
+                            color: var(--d-fc1);
+                        }
+                    }
+                }
+                .tbl02-date {
+                    .tbl02-date-a {
+                        text-decoration: underline;
+                        .color-gray {
+                            color: var(--d-fc3);
+                        }
+                    }
+                }
+                .tbl02-in {
+                    .tbl02-in-a {
+                        text-align: right;
+                        color: var(--d-dc-p);
+                        &.not {
+                            color: var(--d-fc1);
+                        }
+                    }
+                }
+                .tbl02-out {
+                    .tbl02-out-a {
+                        text-align: right;
+                        color: var(--d-dc-b);
+                        &.not {
+                            color: var(--d-fc1);
+                        }
+                    }
+                }
+                .tbl02-balance {
+                    .tbl02-balance-a {
+                        text-align: right;
+                    }
+                }
+                .tbl02-state {
+                    display:flex;
+                    flex-direction:row;
+                    column-gap:0.729vw;
+                    justify-content:center;
+                    align-items:center;
+                    .color-g {font-weight:500; color:var(--d-primary1);}
+                    .btn-pill01 {min-width:66px;}
+                }
+            }
+            &.tbl03-li {
+                .tbl03-date {
+                    text-decoration: underline;
+                    .color-gray {
+                        color: var(--d-fc3);
+                    }
+                }
+                .tbl03-balance {
+                    text-align: right;
+                }
+            }
+            &.tbl04-li {
+                .tbl-td {
+                    @include pre-3(1.125rem, 1.625rem);
+                }
+                .tbl04-won {
+                    text-align: right;
+                }
+            }
+            
+        }
+        .btn-pill01 {min-width:66px;padding:9px 10px; font-size:15px;line-height:24px} // 적응 : 스크롤, MO : 디자인 따로
+    }
+
+    .line-table-row {
+        .row {
+            display:flex;
+            align-items: center;
+            border-bottom:1px solid var(--d-lc7);
+            &:first-of-type {border-top:2px solid var(--d-fc2);}
+            .row-box {
+                display:flex;
+                flex-direction:row;
+                width:100%;
+                .row-th {
+                    display:flex;
+                    align-items:center;
+                    width:246px;
+                    padding:24px 0;
+                    @include g-5(18px,26px);
+                }
+                .row-td {
+                    display:flex;
+                    align-items:center;
+                    flex-wrap:wrap;
+                    column-gap:6px;
+                    width:calc(100% - 246px);
+                    padding:24px 0;
+                    @include pre-3(18px,26px);
+                    &.row {border-bottom:none;}
+
+                    .txt-wrap {
+                        display:flex;
+                        align-items:flex-start;
+                        flex-direction:column;
+                        row-gap:4px;
+                    }
+                    .txt-caution{
+                        @include pre-3(15px,24px);
+                        color:var(--d-fc3);
+                    }
+                    .input-wrap {&:last-of-type:not(:only-child) {margin-top:10px;}}
+                }
+            }
+            &.rowbox2 {
+                .row-box {
+                    width: 50%;
+                    &:first-of-type {border-right:1px solid var(--d-lc7);}
+                    .row-th {
+                        width:215px;
+                        padding:20px;
+                        border-right:1px solid var(--d-lc7);
+                        @include g-5(16px,24px);
+                    }
+                    .row-td {
+                        display:flex;
+                        align-items:center;
+                        padding:0 20px;
+                        width:calc(100% - 215px);
+                        @include pre-3(18px,26px);
+                        span + .btn-wrap {margin-left:0.7vw;}
+                    }
+                }
+            }
+        }
+    }
+    &.popup-tbl {
+        margin:14px 0 10px;
+        .line-table-row .row .row-box .row-th {
+            width:180px;
+            font-size:16px;line-height:24px;letter-spacing:-0.7px;
+        }
+        .line-table-row .row .row-box .row-td {
+            width:calc(100% - 180px);letter-spacing:-0.7px;
+        }
+    }
+}
+
+/*** 페이지별 grid width 분리 ***/
+.myPage-tab02-titWrap {
+    & + .table-wrap { 
+        .table-content {
+            .thead, .tbody {
+                &.tbl01-li {grid-template-columns:25% 25% 25% auto}
+                &.tbl02-li {grid-template-columns:15% 15% auto 15% 25%} //SB-PO-P08-022_2, sb-po-p08-022+029.html
+            }
+        }
+    }
+}
+.my-num-wrap { // SB-PO-P08-011~012 나의 복권번호
+    .table-content {
+        .thead, .tbody {
+            &.tbl01-li {
+                grid-template-columns:10% 10% auto 20%;
+                > .tbl-td {
+                    @include flexBox();
+                    &.tbl01-edit {
+                        @media screen and (max-width:1440px) {
+                            flex-direction:column;
+                            row-gap:3px;
+                            .btn-pill01 {padding-top:5px;padding-bottom:5px;}
+                        }
+                    }
+                }
+            }
+            .tbl01-chk {
+                .radio-control {
+                    label {
+                        padding-left: 20px;
+                    }
+                }
+            }
+            .tbl01-num {display:flex;}
+            .tbl01-edit {column-gap: 0.75rem;}
+        }
+        // P08-011~012 나의복권번호관리 로또, 연금
+        .tbl01-num {
+            display:flex;
+            column-gap: 0.521vw;
+            .my-lotoo-num {
+                width: 33px;
+                height: 33px;
+                border-radius: 50%;
+                color: var(--d-bg2);
+                @include pre-7(1rem, 1.75rem);
+                @include flexBox();
+                &.num-0n {
+                    background-color: var(--d-dc-0n);
+                }
+                &.num-1n {
+                    background-color: var(--d-dc-1n);
+                }
+                &.num-2n {
+                    background-color: var(--d-dc-2n);
+                }
+                &.num-3n {
+                    background-color: var(--d-dc-3n);
+                }
+                &.num-4n {
+                    background-color: var(--d-dc-4n);
+                }
+            }
+            .my-wf-num {
+                @include pre-7(1.125rem, 1.75rem);
+                width: 33px;
+                height: 33px;
+                border-radius: 50%;
+                @include flexBox();
+                &.wf-jo {
+                    border: 3px solid var(--d-wf-pen);
+                }
+                &.wf-1n {
+                    border: 3px solid var(--d-wf-1n);
+                }
+                &.wf-2n {
+                    border: 3px solid var(--d-wf-2n);
+                }
+                &.wf-3n {
+                    border: 3px solid var(--d-wf-3n);
+                }
+                &.wf-4n {
+                    border: 3px solid var(--d-wf-4n);
+                }
+                &.wf-5n {
+                    border: 3px solid var(--d-wf-5n);
+                }
+                &.wf-6n {
+                    border: 3px solid var(--d-wf-6n);
+                }
+            }
+            .txt-jo {
+                display: flex;
+                align-items: self-end;
+                @include g-5(0.9375rem, 1.5rem);
+                color: var(--d-fc3);
+                height: 30px;
+            }
+        }
+    }
+}
+@media screen and (max-width:1240px) {
+    // table-content
+    .table-content {
+        margin-top: 0;
+        margin-bottom:30px;
+        &.popup-tbl {
+            margin-bottom:10px;
+            .line-table-row .row .row-box .row-th {
+                width:95px;
+                padding:10px 0;
+                font-size:13px; line-height:17px;
+            }
+        }
+        .line-table {
+            .tbl-edit {
+                .btn-wrap {margin-top:20px;}
+            }
+            .btn-wrap {
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                column-gap:4px;
+                width:100%;
+                .btn-pill01 { // 모바일에서 td 버튼에 대한 공통화 
+                    width:49%;
+                    min-width:66px;
+                    padding:10px;
+                    font-size:13px;
+                    line-height:18px;
+                    border-radius:4px;
+                }
+                &.full {
+                    > button {width:100% !important;}
+                }
+            }
+            .thead, .tbody{display:none;}
+            .tbody {
+                &.no-list {
+                    font-size:13px;line-height:18px;
+                    border-top:none;
+                    min-height:66px;
+                }
+            }
+        }
+
+        .line-table-row {
+            .align-top {
+                align-items:flex-start;
+            }
+            .row {
+                .row-box {
+                    display:flex;
+                    flex-direction:row;
+                    &.col {
+                        flex-direction:column;
+                        .row-th, .row-td {width:100%;}
+                        .row-td {
+                            display:flex;
+                            flex-direction:row;
+                            column-gap:5px;
+                            justify-content:space-between;
+                            align-items:center;
+                            .btn-wrap {
+                                .btn-rec02:only-of-type {width:fit-content;}
+                            } 
+                        }
+                    }
+                    .row-th {
+                        width:95px;
+                        padding:10px 0;
+                        font-size:13px; line-height:17px;
+                    }
+                    .row-td {
+                        flex-wrap:wrap;
+                        width:calc(100% - 100px);
+                        padding:10px 0;
+                        font-size:14px; line-height:20px;
+                        .txt-wrap {
+                            display:flex;
+                            align-items:flex-start;
+                            flex-direction:column;
+                            row-gap:4px;
+                        }
+                        .txt-caution{
+                            font-size:12px; line-height:12px;
+                        }
+                        .txt-banknum {margin-bottom:8px;}
+                        .input-wrap {&:last-of-type:not(:only-child) {margin-top:5px;}}
+                        &.row {
+                            flex-direction:column;
+                            align-items:flex-start;
+                            border-bottom:none;
+                        }
+                    }
+                }
+                &.rowbox2 {
+                    height: 86px;
+                    .row-box {
+                        width: 100%;
+                        height: 100%;
+                        flex-direction:column;
+                        justify-content:space-between;
+                        row-gap:5px;
+                        padding:10px 0;
+                        &:first-of-type {border-right:1px solid var(--d-lc7);}
+                        &:last-of-type {
+                            .row-th {border-right:none;}
+                        }
+                        .row-th {
+                            width:100%;
+                            padding:0 10px;
+                            font-size:13px; line-height:18px;
+                            border-right:none;
+                        }
+                        .row-td {
+                            padding:0 10px;
+                            width:100%;
+                            font-size:14px; line-height:20px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .d-simplify-cont {
+        .table-content .line-table .thead, 
+        .table-content .line-table .tbody {
+            display:grid;
+        }
+    }
+    .table-header + .table-content {
+        .line-table .mo-tbody .mo-table-list:first-of-type {border-top:0;}
+    }
+    .content-inner-box {
+        .line-table-row {
+            .row:first-of-type {border-top:1px solid var(--d-lc2);}
+        }
+    }
+    /*** 페이지별 grid width 분리 ***/
+    .myPage-tab02-titWrap {
+        & + .table-wrap { 
+            .table-content {
+                .thead, .tbody {
+                    &.tbl01-li {grid-template-columns:25% 25% 25% auto}
+                    &.tbl02-li {grid-template-columns:15% 15% auto 15% 25%} //SB-PO-P08-022_2, sb-po-p08-022+029.html : 모바일 SB-PO-P08-029 기준
+                }
+            }
+        }
+    }
+
+    // 나의 복권번호 관리 SB-PO-P08-011~012
+    .tab03-tit-box {
+        .tab03-btnWrap {
+            position:fixed;
+            left:0;
+            z-index: 1000;
+            display:flex;
+            justify-content:space-between;
+            column-gap: 6px;
+            bottom:0;
+            width:100%;
+            padding:24px 16px;
+            background-color:var(--d-bg2);
+            .btn-buy {
+                width: 49%;
+                padding:10px;
+                font-size:13px;line-height:18px;
+                color: var(--d-bg2);
+                border-radius: 4px;
+                background-color: var(--d-primary1);
+                @include hoverTrans();
+                &.bg-2 {
+                    background-color: var(--d-fc3);
+                }
+                &:hover {
+                    background-color: var(--d-primary4);
+                }
+            }
+        }
+    }
+    .tab03-grid-lt {
+        grid-template-columns:100% !important;
+        .tab03-box {
+            &:first-of-type {display: none;}// 종이로또번호선택영역
+        }
+    }
+    .my-num-wrap { // SB-PO-P08-011~012 나의 복권번호
+        .table-content {
+            .tbl01-num { // 로또, 연금복권 ball
+                column-gap: 1.389vw;
+                .my-lotoo-num,
+                .my-wf-num {
+                    width: 30px;
+                    height: 30px;
+                    font-size:13px;line-height:20px;
+                }
+                .txt-jo {
+                    display: flex;
+                    align-items: self-end;
+                    font-size:13px;
+                    color: var(--d-fc3);
+                    height: 25px;
+                    line-height: normal;
+                }
+            }
+        }
+    }
+}
+
+
+// 검색조회영역 graybox
+.search-wrap {
+    position:relative;
+    width:100%;
+    padding:0 30px;
+    background-color:var(--d-bg1);
+    border-radius: 0.729vw;
+    .col-wrap {
+        display:flex; flex-direction:column;
+        justify-content:center;
+        .col {
+            display:flex;
+            justify-content:flex-start;
+            align-items:center;
+            padding:20px 0;
+            border-bottom:1px solid var(--d-lc2);
+            &:last-of-type {border-bottom:none;}
+            .col-th {
+                width:205px;
+                @include g-5(16px, 24px);
+                color:var(--d-fc1);
+                .color-p {color:var(--d-dc-p);}
+            }
+            .col-td {
+                display:flex;
+                flex-wrap: wrap;
+                align-items:center;
+                column-gap:1.042vw;
+                width:calc(100% - 210px);
+                padding-left:5px;
+                @include pre-3(18px,26px);
+                color:var(--d-fc1);
+                .btn-wrap {
+                    button {
+                        
+                        &:not(:first-of-type) {margin-left:0.521vw;}
+                        @media screen and (max-width:1024px) {
+                            min-width:max-content;
+                            padding:9px 12px 8px;
+                        }
+                    }
+                }
+                .input-control {
+                    &:only-child {
+                        max-width:100%;
+                        width:100%;
+                    }
+                }
+                .input-txt-wrap {
+                    display:flex;
+                    align-items:center;
+                    flex-wrap: wrap;
+                    gap: 5px 10px;
+                }
+                .txt-banknum {
+                    display: flex;
+                    column-gap:10px;
+                    .color-b {color:var(--d-fc1);}
+                    .txt-username {color:var(--d-fc3);}
+                }
+                .txt-g-bold {
+                    @include g-5(16px, 21px);
+                }
+                .txt-pre-bold {@include pre-5(16px, 24px);}
+                .txt-caution {font-size:16px;line-height:24px;color:var(--d-fc3);}
+            }
+            .col-box {
+                display:flex;
+                align-items:center;
+                width:100%;
+                .btn-wrap {
+                    display:flex;
+                    flex-wrap:wrap;
+                    gap:0.521vw;
+                    button {margin-left:0;}
+                }
+            }
+        }
+        &.column2 {
+            .col {
+                .col-th {width:110px}
+                .col-td {width:calc(100% - 115px);}
+                &.colbox2 {
+                    .col-box {width:50%;}
+                }
+            }
+        }
+    }
+    // 반응형
+    @media screen and (max-width:1240px) {
+        padding:0 16px;
+        border-radius: 2.222vw;
+        z-index:0;
+        & + .btn-wrap02 {
+            width:100%;
+            flex-direction:row;
+            column-gap:4px;
+            > button.bg-2, 
+            > button.bg-2 + button {
+                width:48%;
+            }
+        }
+        &.toggle-content {
+            border-bottom-left-radius:0;
+            border-bottom-right-radius:0;
+            &+ .btn-toggle-wrap {
+                height:40px;
+                background-color:var(--d-bg1);
+                border-bottom-left-radius:8px;
+                border-bottom-right-radius:8px;
+                overflow:hidden;
+            }
+            .col {
+                &:not(:first-child) {display:none;}
+            }
+        }
+        & + .btn-toggle-wrap {
+            position:relative;
+            z-index:1;
+            padding-top: 3px;
+            margin-top: -2px;
+        }
+        .col-wrap {
+            &.column2 {
+                .col {
+                    .col-th {width:100%}
+                    .col-td {width:100%;}
+                    &.colbox2 {
+                        .col-box {
+                            width:100%;
+                            &:first-of-type {
+                                padding-bottom:16px;
+                                border-bottom:1px solid var( --d-lc2);
+                            }
+                            &:last-of-type {
+                                padding-top:16px;
+                            }
+                        }
+                    }
+                }
+            }
+            .col {
+                flex-direction:column;
+                padding:16px 0;
+                &:last-of-type {border-bottom:none;}
+                .col-th {
+                    width:100%;
+                    font-size:13px;line-height:18px;
+                }
+                .col-td {
+                    flex-direction:column;
+                    justify-content:flex-start;
+                    align-items:flex-start;
+                    row-gap:10px;
+                    width:100%;
+                    padding-left:0;
+                    font-size:13px;line-height:18px;
+                    .input-control {
+                        &:only-child {
+                            width:100%;
+                            max-width:100%;
+                            .input-default {width:100%;max-width:100%;}
+                        }
+                    }
+                    .btn-wrap {
+                        button {
+                            &:not(:first-of-type) {margin-left:0;}
+                        }
+                    }
+                    .input-txt-wrap {
+                        display:flex;
+                        align-items:center;
+                        column-gap:4px;
+                    }
+                    .txt-banknum {column-gap:4px;}
+                    .txt-g-bold, .txt-pre-bold {
+                        font-size:13px;line-height: normal;margin-top: 2px;
+                    }
+                    .txt-caution {font-size:12px;line-height:16px;}
+                }
+                .col-box {
+                    display:flex;
+                    align-items:center;
+                    flex-direction: column;
+                    row-gap:10px;
+                    width:100%;
+                    &.align-top {
+                        align-items:flex-start;
+                    }
+                    .btn-wrap {gap:6px;}
+                }
+            }
+        }
+    }
+
+}
+.graybox {
+    .desc-wrap {
+        margin-top:20px;
+        .row {
+            display:flex;
+            justify-content:space-between;
+            column-gap:24px;
+            .btn-rec01 {width:max-content;}
+        }
+        .col {
+            display:flex;
+            flex-direction:column;
+            justify-content:flex-start;
+            row-gap:24px;
+            .btn-wrap {
+                @include flexBox(center, center);
+            }
+        }
+        @media screen and (max-width:1240px) {
+            .row {flex-direction:column;align-items:flex-start;}
+            .row, .col {
+                row-gap:18px;
+                .btn-wrap {
+                    width:100%;
+                    @include flexBox(center, center);
+                    .btn-rec01 {width:100%;}
+                }
+            }
+        }
+    }
+}

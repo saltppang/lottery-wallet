@@ -1,0 +1,297 @@
+@import '../base/mixin';
+
+/* IE의 경우 */
+input::-ms-clear, input::-ms-reveal {       
+    opacity: 0;      
+    position: absolute;      
+    right: 0;
+}
+/* 크롬의 경우 */
+input::-webkit-search-decoration, 
+input::-webkit-search-cancel-button, 
+input::-webkit-search-results-button,
+input::-webkit-search-results-decoration {
+    opacity: 0;      
+    position: absolute;      
+    right: 0;
+}
+input[type="radio"]:disabled + label,
+input[type="checkbox"]:disabled + label,
+input[type="text"]:disabled + label {cursor: auto;}
+
+// 마이페이지, 회원정보 등 
+.input-wrap {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:0.417vw 0.625vw;
+    .input-control {
+        display:flex;
+        flex-direction:row;
+        align-items:center;
+        column-gap:5px;
+        .hyphen {
+            width:2px;
+            height:1px;
+            background-color:var(--d-fc3);
+            padding-left:2px;
+            padding-right:2px;
+        }
+        &.phone {
+            .input-default {width:7.292vw;}
+        }
+        &.email {
+            .input-default{width:10.417vw;}
+            .txt-mailat {
+                @include pre-3(1rem, 1.5rem);
+                color: var(--d-fc3);
+            }
+        }
+        & + .btn-wrap {
+            button {width:max-content;}
+        }
+    }
+    @media screen and (max-width:1024px) {
+        gap:8px 6px;flex-wrap:wrap;
+        .input-control {
+            column-gap:5px;
+            .hyphen {display:none;}
+            &.phone {
+                .input-default {width:33.333%;}
+                & + .btn-wrap {
+                    width:100%;
+                    display:flex;
+                    justify-content:flex-start;
+                    align-items:center;
+                    column-gap:6px;
+                }
+            }
+            &.email {
+                flex-wrap:wrap;
+                // width: 100%;
+                .input-default{
+                    &:first-of-type{width:100%;}
+                    &:last-of-type {display:none;}
+                }
+                .custom-select {display:none;}
+                .txt-mailat {
+                    display:none;
+                }
+            }
+            & + .btn-wrap {
+                button {
+                    width:max-content;
+                }
+            }
+        }
+    }
+}
+.search-bar {
+    position: relative;
+    height:48px;
+    overflow: hidden;
+    .btn-srch {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 16px;
+        width:40px;height:40px;
+        background-color:transparent;
+        img {width:100%;height:100%;}
+        &:focus {outline:auto;}
+    }
+    &.main {
+        border: 1px solid var(--d-bg3);
+        background-color: var(--d-bg3);
+        border-radius: 40px;
+        .board-srch {
+            border-color:transparent;
+            background-color:transparent;
+            @include g-5(0.9375rem, 1.5rem);
+            color: var(--d-fc3);
+            &::placeholder {
+                color: var(--d-fc3);
+            }           
+        }
+    }
+    &.faq-srch {
+        height:54px;
+        border: 1px solid var(--d-bg3);
+        background-color: var(--d-bg3);
+        border-radius: 100px;
+        .board-srch {
+            border-color:transparent;
+            background-color:transparent;
+            padding:14px 56px 14px 24px;
+            @include pre-3(18px,26px);
+            color: var(--d-fc3);
+        }
+    }
+    .clear-srch {
+        // 아마도,,, 텍스트 삭제 버튼
+        position: absolute; 
+        top: 0;  
+        right: 0;  
+        width: 15px;  
+        height: inherit;  
+        background: url(../img/icon/icon-clear.svg) center center no-repeat;  
+        background-size: 50%;  border: none;  outline: none;  
+        cursor: pointer;  
+        pointer-events: none;
+    }
+    .board-srch {
+        width:100%;
+        height:100%;
+        padding:12px 50px 12px 20px;
+        border: 1px solid var(--d-lc6);
+        background-color: var(--d-bg2);
+        color: var(--d-fc1);
+        @include pre-3(1rem, 1.5rem);
+        border-radius: 100px;
+        &:focus {
+            outline: none; 
+            background-color: var(--d-bg2);
+            border: 1px solid var(--d-primary1);
+        }
+        &::placeholder {
+            color: var(--d-fc1);
+        }
+    }
+}
+
+/* check-box 커스텀 */
+/* input 초기화 */
+input[type='checkbox']{
+    display: none;
+}
+/* 체크박스 디자인 */
+.checkbox_icon {
+    &::before{
+        content:'';
+        display: inline-block;
+        width: 1.5rem;
+        height: 1.5rem;
+        vertical-align:bottom;
+        background-color: transparent;
+        border: 1px solid var(--d-lc3);
+        border-radius: 50%;
+        box-sizing:border-box;
+        position: relative;
+        cursor: pointer;
+    }
+}
+/* checked */
+.checkbox_label input:checked + .checkbox_icon::before{
+    background: url(../img/icon/chckbox_chck.svg) var(--d-primary1) no-repeat center;
+    border:none;
+}
+.chck-wrap {
+    @include flexBox(start, center);
+    column-gap: .5rem;
+    .label-txt {
+        @include pre-4(0.9375rem, 1.5rem);
+        color: var(--d-fc3);
+    }
+}
+
+/* radio-box 커스텀 */
+/* input 초기화 */
+input[type='radio']{
+    display: none;
+}
+
+.radio-wrapper {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    column-gap:20px;
+    &.col {
+        flex-direction:column;
+        row-gap:10px;
+    }
+}
+
+.radio-control {
+    label{
+        position: relative;
+        padding-left: 28px;
+        color: var(--d-fc3);
+        cursor: pointer;
+        transition: color 0.3s;
+        &:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left:0;
+            transform:translateY(-50%);
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background-image: url('../img/icon/ico_radio_default.svg');
+            background-size:20px;
+            background-position:center;
+            background-repeat:no-repeat;
+            transition: background-image 0.3s ease-in;
+        }
+        & + .txt-error {
+            margin-left:8px;
+            color:#FF5858;
+            @include g-5(16px,24px);
+        }
+    }
+    input:checked + label::before{
+        background-image: url("../img/icon/ico_radio_checked.svg");
+    }
+    input:disabled + label::before{
+        background-image: url("../img/icon/ico_radio_disabled.svg");
+        opacity:0.5;
+    }
+    input:disabled + label {color:var(--d-lc2);}
+    input[type="radio"]:focus + label {
+        color: var(--d-fc1);
+    }
+    input[type="radio"]:checked + label {
+        color: var(--d-fc1);
+    }
+}
+
+@media screen and (max-width:1240px) {
+    .search-bar {
+        position: relative;
+        height:36px;
+        overflow: hidden;
+        .btn-srch {
+            width:24px;height:24px;
+        }
+        &.main {
+            height:40px;
+            .board-srch {
+                font-size:13px;line-height:18px;
+                padding:10px 36px 8px 16px;
+            }
+        }
+        &.faq-srch {
+            height:40px;
+            .board-srch {
+                font-size:11px;line-height:14px;
+                padding:10px 30px 10px 12px;
+            }
+            .btn-srch {
+                right:10px;
+            }
+        }
+        .board-srch {
+            padding:10px 36px 10px 14px;
+            font-size:12px;line-height:16px;
+        }
+    }
+    .radio-control {
+        label{
+            & + .txt-error {
+                display: block;
+                margin:3px 0 0 28px;
+                @include pre-5(11px, 15px);
+            }
+        }
+    }
+}
